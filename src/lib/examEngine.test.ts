@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CHAPTERS, LESSON_NOTES, TEXTBOOKS } from '../data/curriculum';
+import { CHAPTERS, EXCLUDED_CHAPTER_IDS, LESSON_NOTES, TEXTBOOKS } from '../data/curriculum';
 import { STATIC_QUESTIONS } from '../data/questions';
 import {
   buildMockExam,
@@ -46,7 +46,7 @@ test('Every static question and lesson keyTerm is strictly grounded within valid
   const seenIds = new Set<string>();
   const seenPrompts = new Set<string>();
 
-  assert.ok(STATIC_QUESTIONS.length >= 120, `Expected expanded question bank >=120, got ${STATIC_QUESTIONS.length}`);
+  assert.ok(STATIC_QUESTIONS.length >= 140, `Expected expanded question bank >=140, got ${STATIC_QUESTIONS.length}`);
 
   for (const q of STATIC_QUESTIONS) {
     assert.ok(!seenIds.has(q.id), `Duplicate question id: ${q.id}`);
@@ -97,6 +97,57 @@ test('Every static question and lesson keyTerm is strictly grounded within valid
       assert.ok(
         kt.page >= chapter.pageStart && kt.page <= chapter.pageEnd,
         `KeyTerm "${kt.term}" page ${kt.page} outside chapter ${chapter.id} [${chapter.pageStart}, ${chapter.pageEnd}]`,
+      );
+    }
+  }
+});
+
+test('UFAR curriculum strictly excludes Grade 10 Themes 3-4 & Grade 11 Theme 2 and forbids technical/textbook-author trivia', () => {
+  assert.equal(CHAPTERS.length, 13);
+  assert.equal(CHAPTERS.filter((c) => c.textbookId === 'grade9').length, 6);
+  assert.equal(CHAPTERS.filter((c) => c.textbookId === 'grade10').length, 2);
+  assert.equal(CHAPTERS.filter((c) => c.textbookId === 'grade11').length, 5);
+
+  for (const ch of CHAPTERS) {
+    assert.ok(!EXCLUDED_CHAPTER_IDS.has(ch.id), `Excluded chapter leaked into CHAPTERS: ${ch.id}`);
+  }
+  for (const note of LESSON_NOTES) {
+    assert.ok(
+      !EXCLUDED_CHAPTER_IDS.has(note.chapterId),
+      `Excluded chapter leaked into LESSON_NOTES: ${note.id} (${note.chapterId})`,
+    );
+  }
+
+  const forbiddenPatterns = [
+    /դասագրք(?:ի|ում|ը)\s+հեղինակ/i,
+    /գրք(?:ի|ում|ը)\s+հեղինակ/i,
+    /հրատարակչություն/i,
+    /խմբագիր/i,
+    /\bISBN\b/i,
+    /\bQR\b/i,
+    /Զանգակ/i,
+    /Գյուլբուդաղյան/i,
+    /Գալստյան/i,
+    /Մանուչարյան/i,
+    /Բարսեղյան/i,
+    /Թովմասյան/i,
+  ];
+
+  for (const q of STATIC_QUESTIONS) {
+    assert.ok(
+      !EXCLUDED_CHAPTER_IDS.has(q.chapterId),
+      `Excluded chapter leaked into STATIC_QUESTIONS: ${q.id} (${q.chapterId})`,
+    );
+
+    const searchableText =
+      q.type === 'mcq'
+        ? [q.prompt, ...q.options.map((o) => o.text)].join(' ')
+        : [q.prompt, ...q.leftItems.map((i) => i.text), ...q.rightItems.map((i) => i.text)].join(' ');
+
+    for (const pattern of forbiddenPatterns) {
+      assert.ok(
+        !pattern.test(searchableText),
+        `Technical/textbook-author pattern ${pattern} matched on ${q.id}: ${q.prompt}`,
       );
     }
   }

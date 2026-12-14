@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, Lightbulb, Search } from 'lucide-react';
 import {
   CHAPTERS,
+  EXCLUDED_SCOPE_NOTES,
   LESSON_NOTES,
   TEXTBOOKS,
   TEXTBOOK_LIST,
@@ -70,7 +71,7 @@ export function StudyNotesView({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Որոնել թեմա, եզրույթ կամ հեղինակ..."
+            placeholder="Որոնել թեմա, եզրույթ կամ մտածող..."
             className="min-h-11 w-full rounded-md border border-hairline bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ufar-navy focus:outline-none"
           />
         </div>
@@ -114,6 +115,16 @@ export function StudyNotesView({
           Ցուցադրվում է {filteredNotes.length} կոնսպեկտ
         </span>
       </div>
+
+      {selectedTextbook === 'all' ? (
+        <p className="rounded-md border border-hairline bg-canvas px-4 py-2.5 text-xs leading-5 text-ink-muted">
+          Ըստ UFAR-ի քննական ծրագրի՝ բացառված են 10-րդ դասարանի 3-րդ և 4-րդ թեմաները, ինչպես նաև 11-րդ դասարանի 2-րդ թեման։
+        </p>
+      ) : EXCLUDED_SCOPE_NOTES[selectedTextbook] ? (
+        <p className="rounded-md border border-hairline bg-canvas px-4 py-2.5 text-xs leading-5 text-ink-muted">
+          {EXCLUDED_SCOPE_NOTES[selectedTextbook]}
+        </p>
+      ) : null}
 
       {/* Study Notes Grid */}
       {filteredNotes.length === 0 ? (

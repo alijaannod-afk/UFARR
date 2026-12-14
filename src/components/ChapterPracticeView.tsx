@@ -7,7 +7,13 @@ import {
   Loader2,
   Sparkles,
 } from 'lucide-react';
-import { CHAPTERS, TEXTBOOKS, TEXTBOOK_LIST, getChaptersByTextbook } from '../data/curriculum';
+import {
+  CHAPTERS,
+  EXCLUDED_SCOPE_NOTES,
+  TEXTBOOKS,
+  TEXTBOOK_LIST,
+  getChaptersByTextbook,
+} from '../data/curriculum';
 import { getQuestionsByChapter } from '../data/questions';
 import type {
   ExamSection,
@@ -219,6 +225,12 @@ export function ChapterPracticeView({
               </button>
             );
           })}
+
+          {EXCLUDED_SCOPE_NOTES[selectedTextbook] && (
+            <p className="rounded-md border border-hairline bg-canvas p-3 text-xs leading-5 text-ink-muted">
+              {EXCLUDED_SCOPE_NOTES[selectedTextbook]}
+            </p>
+          )}
         </aside>
 
         {/* Active Practice Stage */}
@@ -268,8 +280,8 @@ export function ChapterPracticeView({
                   onChange={(e) => setAiSection(Number(e.target.value) as ExamSection)}
                   className="min-h-9 rounded-md border border-hairline bg-canvas px-2.5 text-xs font-medium text-ufar-navy"
                 >
-                  <option value={1}>1-ին հատված (1 միավոր · փաստական)</option>
-                  <option value={2}>2-րդ հատված (2 միավոր · վերլուծական)</option>
+                  <option value={1}>1-ին հատված (1 միավոր · տրամաբանական/գաղափարական)</option>
+                  <option value={2}>2-րդ հատված (2 միավոր · վերլուծական կեյս)</option>
                   <option value={3}>3-րդ հատված (4 միավոր · համապատասխանեցում)</option>
                 </select>
               </div>

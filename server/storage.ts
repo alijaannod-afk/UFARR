@@ -6,6 +6,7 @@ import type {
   StudentProfile,
   UserAnswerValue,
 } from '../src/types/curriculum.ts';
+import { EXCLUDED_CHAPTER_IDS } from '../src/data/curriculum.ts';
 import { gradeQuestion } from '../src/lib/examEngine.ts';
 import { normalizeStudentSlug, validateStudentName } from '../src/lib/progressStats.ts';
 
@@ -80,6 +81,34 @@ function createEmptyProfile(slug: string, displayName: string): StudentProfile {
   };
 }
 
+function sanitizeStudentProfile(profile: StudentProfile): boolean {
+  let changed = false;
+
+  for (const chId of Object.keys(profile.chapterProgress)) {
+    if (EXCLUDED_CHAPTER_IDS.has(chId)) {
+      delete profile.chapterProgress[chId];
+      changed = true;
+    }
+  }
+
+  for (const [qId, record] of Object.entries(profile.mistakes)) {
+    if (EXCLUDED_CHAPTER_IDS.has(record.questionSnapshot.chapterId)) {
+      delete profile.mistakes[qId];
+      changed = true;
+    }
+  }
+
+  const filteredAi = profile.aiGeneratedQuestions.filter(
+    (q) => !EXCLUDED_CHAPTER_IDS.has(q.chapterId),
+  );
+  if (filteredAi.length !== profile.aiGeneratedQuestions.length) {
+    profile.aiGeneratedQuestions = filteredAi;
+    changed = true;
+  }
+
+  return changed;
+}
+
 export const DEFAULT_STUDENT_SLUG = 'default';
 export const DEFAULT_STUDENT_NAME = 'Դիմորդ';
 
@@ -89,6 +118,7 @@ export async function getOrCreateDefaultStudent(): Promise<StudentProfile> {
     const existing = db.students[DEFAULT_STUDENT_SLUG];
     const now = new Date().toISOString();
     if (existing) {
+      sanitizeStudentProfile(existing);
       existing.lastActiveAt = now;
       await writeDbAtomic(db);
       return existing;
@@ -116,6 +146,7 @@ export async function loginOrCreateStudent(rawName: string): Promise<{
     const now = new Date().toISOString();
 
     if (existing) {
+      sanitizeStudentProfile(existing);
       existing.displayName = validation.trimmed;
       existing.lastActiveAt = now;
       await writeDbAtomic(db);
@@ -133,7 +164,18 @@ export async function getStudentBySlug(slug: string): Promise<StudentProfile | n
   const cleanSlug = normalizeStudentSlug(slug);
   if (!cleanSlug) return null;
   const db = await readDb();
-  return db.students[cleanSlug] ?? null;
+  const profile = db.students[cleanSlug];
+  if (!profile) return null;
+  if (sanitizeStudentProfile(profile)) {
+    await withWriteLock(async () => {
+      const latestDb = await readDb();
+      if (latestDb.students[cleanSlug]) {
+        sanitizeStudentProfile(latestDb.students[cleanSlug]);
+        await writeDbAtomic(latestDb);
+      }
+    });
+  }
+  return profile;
 }
 
 export async function recordPracticeAnswer(params: {

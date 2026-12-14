@@ -1,6 +1,7 @@
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import {
   CHAPTERS,
+  EXCLUDED_CHAPTER_IDS,
   LESSON_NOTES,
   TEXTBOOKS,
   getChapterById,
@@ -223,7 +224,7 @@ export async function explainMistakeWithGemini(
 ԽԻՍՏ ՊԱՀԱՆՋՆԵՐ․
 1. Ամբողջ պատասխանը պետք է լինի գրագետ, հստակ և ակադեմիական հայերենով։
 2. Աղբյուրների խիստ համապատասխանություն. հիմնվեք ԲԱՑԱՌԱՊԵՍ տրամադրված դասագրքի էջի հատվածի, հիմնական բացատրության և UFAR-ի քննական նյութի վրա։ ՄԻ ՀՈՐԻՆԵՔ փաստեր, հոդվածների համարներ կամ էջերի համարներ։
-3. Բացահայտեք հարցի տրամաբանական «ծուղակը» (եթե կա՝ օրինակ «չէ», «սխալ է», նման տերմինների շփոթություն, ժամկետների կամ լիազորությունների սահմանազատում)։
+3. Բացահայտեք հարցի տրամաբանական, գաղափարական կամ իրավական «ծուղակը» (օրինակ՝ «չէ», «սխալ է», նման հասկացությունների կամ գաղափարախոսությունների սահմանազատում, իրավական ժամկետների կամ լիազորությունների նուրբ տարբերություն)։
 4. Հակիրճ ու հստակ պարզաբանեք՝ ինչու է դիմորդի ընտրությունը սխալ (կամ բաց թողնված), ինչու է ճիշտ պատասխանը ճիշտ, տվեք հիշելու գործնական մեթոդ (memoryTip) և կրկնելու ենթաթեմա (followUpConcept)։`;
 
   const userPrompt = `${formatQuestionForPrompt(question)}
@@ -336,14 +337,42 @@ function isBijection(pairs: Array<'ա' | 'բ' | 'գ' | 'դ'>): boolean {
   return pairs.length === 4 && new Set(pairs).size === 4;
 }
 
+const FORBIDDEN_TECHNICAL_PATTERNS: RegExp[] = [
+  /դասագրք(?:ի|ում|ը)\s+հեղինակ/i,
+  /գրք(?:ի|ում|ը)\s+հեղինակ/i,
+  /հեղինակային\s+խումբ/i,
+  /հրատարակչություն/i,
+  /խմբագիր/i,
+  /տպագրության\s+տարեթիվ/i,
+  /էջերի\s+քանակ/i,
+  /դասագրքի\s+կառուցվածք/i,
+  /\bISBN\b/i,
+  /\bQR\b/i,
+  /Զանգակ/i,
+  /Գյուլբուդաղյան/i,
+  /Գալստյան/i,
+  /Մանուչարյան/i,
+  /Բարսեղյան/i,
+  /Թովմասյան/i,
+];
+
+function isForbiddenTechnicalQuestion(parts: string[]): boolean {
+  const combined = parts.join(' ');
+  return FORBIDDEN_TECHNICAL_PATTERNS.some((re) => re.test(combined));
+}
+
 export async function generateChapterQuestionWithGemini(params: {
   chapterId: string;
   preferredSection: ExamSection;
   existingPrompts: string[];
 }): Promise<ExamQuestion> {
+  if (EXCLUDED_CHAPTER_IDS.has(params.chapterId)) {
+    throw new Error('Այս թեման ներառված չէ UFAR-ի քննական ծրագրում։');
+  }
+
   const chapter = getChapterById(params.chapterId);
   if (!chapter) {
-    throw new Error('Ընտրված գլուխը չի գտնվել։');
+    throw new Error('Ընտրված գլուխը չի գտնվել կամ ներառված չէ քննական ծրագրում։');
   }
 
   const book = TEXTBOOKS[chapter.textbookId];
@@ -375,9 +404,10 @@ export async function generateChapterQuestionWithGemini(params: {
 
 ԽԻՍՏ ՊԱՀԱՆՋՆԵՐ․
 1. ԱՂԲՅՈՒՐՆԵՐԻ ԽԻՍՏ ՀԱՄԱՊԱՏԱՍԽԱՆՈՒԹՅՈՒՆ (Source Grounding)․ օգտագործեք ԲԱՑԱՌԱՊԵՍ ստորև տրված դասագրքի էջերի բառացի բովանդակությունն ու գլխի ամփոփումը։ ԱՐԳԵԼՎՈՒՄ Է հորինել փաստեր, տարեթվեր կամ էջերի համարներ։ «pageNumber» դաշտում նշեք ճշգրիտ այն էջի համարը տրված էջերից ([${validPages.join(', ')}]), որտեղից վերցված է նյութը։
-2. ԲԱՐԴՈՒԹՅԱՆ ՉԱՓՈՐՈՇՈՒՄ․ 4 զույգերը պետք է լինեն նույն թեմատիկ դաշտից և իրար մոտ հասկացություններ (օրինակ՝ իրավունքի տեսակներ/գործառույթներ, պետական մարմինների լիազորություններ, տնտեսական/քաղաքական հասկացությունների նուրբ տարբերություններ), որպեսզի բացառվի պատահական գուշակումը։
-3. ՄԵԿ-ԱՌ-ՄԵԿ ՀԱՄԱՊԱՏԱՍԽԱՆՈՒԹՅՈՒՆ․ match1, match2, match3, match4 արժեքները ՊԵՏՔ Է լինեն «ա», «բ», «գ», «դ» տառերի չկրկնվող տեղափոխություն (յուրաքանչյուր տառը՝ ճիշտ մեկ անգամ)։
-4. ԼԵԶՈՒ․ 100% գրագետ ակադեմիական հայերեն։`;
+2. ԲԱՐԴ ՏՐԱՄԱԲԱՆԱԿԱՆ ԵՎ ԳԱՂԱՓԱՐԱԿԱՆ ՄԱԿԱՐԴԱԿ (UFAR ՕՐԻԳԻՆԱԼ ՈՃ)․ 4 զույգերը պետք է լինեն խորը գաղափարական, իրավական, քաղաքագիտական, փիլիսոփայական կամ տնտեսագիտական իրար մոտ հասկացություններ (օրինակ՝ գաղափարախոսությունների/մտածողների առանցքային թեզեր, իրավունքի ինստիտուտներ, սահմանադրական լիազորություններ), որպեսզի բացառվի պատահական գուշակումը։
+3. ՏԵԽՆԻԿԱԿԱՆ ՀԱՐՑԵՐԻ ԲԱՑԱՌՁԱԿ ԱՐԳԵԼՔ․ ԽՍՏԻՎ ԱՐԳԵԼՎՈՒՄ են դասագրքի հեղինակների, խմբագիրների, հրատարակչության, տպագրության տարեթվի, գլուխների համարակալման, էջերի քանակի, QR կոդերի, ISBN-ի կամ գրքի տեխնիկական կառուցվածքի մասին ցանկացած ձևակերպումներ։
+4. ՄԵԿ-ԱՌ-ՄԵԿ ՀԱՄԱՊԱՏԱՍԽԱՆՈՒԹՅՈՒՆ․ match1, match2, match3, match4 արժեքները ՊԵՏՔ Է լինեն «ա», «բ», «գ», «դ» տառերի չկրկնվող տեղափոխություն (յուրաքանչյուր տառը՝ ճիշտ մեկ անգամ)։
+5. ԼԵԶՈՒ․ 100% գրագետ ակադեմիական հայերեն։`;
 
     const userPrompt = `Դասագիրք՝ ${book.shortTitle}
 Գլուխ՝ ${chapter.number}. ${chapter.title} (էջ ${chapter.pageStart}–${chapter.pageEnd})
@@ -466,7 +496,21 @@ ${avoidList || 'Չկան'}`;
         responseSchema: schema,
       });
       const candidate = parseJsonResponse<MatchingParsed>(rawText);
-      if (isBijection([candidate.match1, candidate.match2, candidate.match3, candidate.match4])) {
+      const isCleanContent = !isForbiddenTechnicalQuestion([
+        candidate.prompt,
+        candidate.left1,
+        candidate.left2,
+        candidate.left3,
+        candidate.left4,
+        candidate.rightA,
+        candidate.rightB,
+        candidate.rightG,
+        candidate.rightD,
+      ]);
+      if (
+        isCleanContent &&
+        isBijection([candidate.match1, candidate.match2, candidate.match3, candidate.match4])
+      ) {
         parsed = candidate;
         break;
       }
@@ -519,14 +563,14 @@ ${avoidList || 'Չկան'}`;
   // MCQ Section 1 (1 pt) or Section 2 (2 pt analytical / trap case study)
   const isAnalytical = params.preferredSection === 2;
   const trapStyleHint = isAnalytical
-    ? `Կազմեք ԲԱՐԴ 2-րդ հատվածի (2 միավորանոց) վերլուծական կամ իրավիճակային (case study) ծուղակային հարց՝ հետևյալ UFAR իրական նմուշների մակարդակով․
-- Իրավիճակային կեյս (օրինակ՝ «Քրեական գործը քննող մարմինը հրավիրում է քաղաքացի Ա-ին հարցաքննության՝ իր որդեգրած քաղաքացի Բ-ի դեմ...» կամ տնտեսական/քաղաքական/սահմանադրական իրավիճակ, որտեղ տարբերակներից մեկը թվում է ճիշտ, բայց իրավաբանորեն/տեսականորեն սխալ է՝ օրինակ «իրավունք ունի հրաժարվել» ընդդեմ «արգելվում է ցուցմունք տալ»)։
-- Կամ բարդ տրամաբանական-համեմատական դատողություն («Հետևյալ դատողություններից ո՞րն է սխալ/ճիշտ», որտեղ բոլոր 4 պնդումները երկար են, գիտական և պարունակում են մեկ նուրբ փաստական կամ տրամաբանական շեղում)։`
-    : `Կազմեք ԲԱՐԴ 1-ին հատվածի (1 միավորանոց) տրամաբանական-ծուղակային թեստային հարց՝ հետևյալ UFAR իրական նմուշների մակարդակով․
-- Օգտագործեք UFAR-ի իրական ծուղակային ձևաչափերից մեկը՝
-  1) ժխտական բացառման հարց («Նշվածներից ո՞րը ... չէ», «Հետևյալ դատողություններից ո՞րն է սխալ»),
+    ? `Կազմեք ԲԱՐԴ 2-րդ հատվածի (2 միավորանոց) խորը վերլուծական, գաղափարական կամ իրավիճակային (case study) ծուղակային հարց՝ UFAR-ի իրական քննական թեստերի բարդության սանդղակով․
+- Իրավիճակային կեյս (օրինակ՝ իրավական, սահմանադրական, քաղաքական կամ տնտեսական կոնկրետ կոնֆլիկտ, որտեղ կողմերի իրավունքների կամ սկզբունքների սահմանազատումը պահանջում է տրամաբանական կիրառում, իսկ սխալ տարբերակներից մեկը թվում է հնարավոր, բայց իրավաբանորեն/տեսականորեն սխալ է՝ օրինակ «իրավունք ունի հրաժարվել» ընդդեմ «արգելվում է ցուցմունք տալ»)։
+- Կամ բարդ տրամաբանական-գաղափարական համադրություն («Հետևյալ դատողություններից ո՞րն է սխալ/ճիշտ», որտեղ բոլոր 4 պնդումները գիտական ու համոզիչ են, և միայն մեկն է պարունակում նուրբ հայեցակարգային կամ տրամաբանական շեղում)։`
+    : `Կազմեք ԲԱՐԴ 1-ին հատվածի (1 միավորանոց) տրամաբանական-գաղափարական ծուղակային հարց՝ UFAR-ի իրական քննական թեստերի տրամաբանությամբ․
+- Օգտագործեք UFAR-ի օրիգինալ թեստերի ծուղակային մեխանիզմներից մեկը՝
+  1) ժխտական բացառման հարց («Նշվածներից ո՞րը ... չէ», «Հետևյալ դատողություններից ո՞րն է սխալ», «Սկզբունքներից չէ...»),
   2) բաղադրյալ տարբերակ («դ) ճիշտ են ա և բ պատասխանները», «դ) ճիշտ են բ և գ պատասխանները», «դ) բոլոր պատասխանները ճիշտ են» կամ «դ) ճիշտ պատասխանը բացակայում է»),
-  3) նուրբ տերմինաբանական տարբերակում (իրար շատ նման, իրական դասագրքային եզրույթներ որպես սխալ տարբերակներ՝ distractors)։
+  3) նուրբ գաղափարական, փիլիսոփայական, իրավական կամ քաղաքագիտական սահմանազատում (օրինակ՝ ազգայնականություն ընդդեմ ազգայնամոլության, իմպերատիվ ընդդեմ դիսպոզիտիվ մեթոդի, առոչինչ ընդդեմ վիճահարույց գործարքի, աշխարհայացք ընդդեմ գաղափարախոսության)։
 - ԱՐԳԵԼՎՈՒՄ են պարզունակ, ակնհայտ կամ մակերեսային սխալ տարբերակները։`;
 
   const systemInstruction = `Դուք Հայաստանում Ֆրանսիական համալսարանի (UFAR) «Հասարակագիտություն» ընդունելության քննության պաշտոնական թեստերի ավագ հեղինակ եք։
@@ -534,8 +578,9 @@ ${trapStyleHint}
 
 ԽԻՍՏ ՊԱՀԱՆՋՆԵՐ․
 1. ԱՂԲՅՈՒՐՆԵՐԻ ԽԻՍՏ ՀԱՄԱՊԱՏԱՍԽԱՆՈՒԹՅՈՒՆ (Source Grounding)․ բոլոր փաստերը, սահմանումները, թվերն ու տերմինները պետք է ԲԱՑԱՌԱՊԵՍ բխեն ստորև տրված դասագրքի էջերի բառացի տեքստից և գլխի ամփոփումից։ ԱՐԳԵԼՎՈՒՄ Է հորինել փաստեր կամ էջերի համարներ։ «pageNumber» դաշտում նշեք ճշգրիտ այն էջի համարը ([${validPages.join(', ')}]), որտեղ գտնվում է տվյալ փաստը։
-2. ՄԻԱՐԺԵՔ ՃԻՇՏ ՊԱՏԱՍԽԱՆ․ 4 տարբերակներից (ա, բ, գ, դ) ՄԻԱՅՆ ՄԵԿՆ է աներկբա ճիշտ՝ առանց երկիմաստության։ Բացատրության մեջ հստակ նշեք, թե ինչու է ճիշտ ընտրված տարբերակը և որտեղ է հարցի ծուղակը։
-3. ԼԵԶՈՒ․ 100% գրագետ ակադեմիական հայերեն։`;
+2. ՏԵԽՆԻԿԱԿԱՆ ՀԱՐՑԵՐԻ ԲԱՑԱՌՁԱԿ ԱՐԳԵԼՔ․ ԽՍՏԻՎ ԱՐԳԵԼՎՈՒՄ են դասագրքի հեղինակների, խմբագիրների, հրատարակչության, տպագրության տարեթվի, գլուխների համարակալման, էջերի քանակի, QR կոդերի, ISBN-ի կամ գրքի տեխնիկական կառուցվածքի մասին ցանկացած հարցեր։ Հարցը ՊԵՏՔ Է լինի ամբողջովին բովանդակային, տրամաբանական և գաղափարական։
+3. ՄԻԱՐԺԵՔ ՃԻՇՏ ՊԱՏԱՍԽԱՆ․ 4 տարբերակներից (ա, բ, գ, դ) ՄԻԱՅՆ ՄԵԿՆ է աներկբա ճիշտ՝ առանց երկիմաստության։ Բացատրության մեջ հստակ նշեք, թե ինչու է ճիշտ ընտրված տարբերակը և որտեղ է հարցի ծուղակը։
+4. ԼԵԶՈՒ․ 100% գրագետ ակադեմիական հայերեն։`;
 
   const userPrompt = `Դասագիրք՝ ${book.shortTitle}
 Գլուխ՝ ${chapter.number}. ${chapter.title} (էջ ${chapter.pageStart}–${chapter.pageEnd})
@@ -549,43 +594,7 @@ ${lessonsContext}
 Արդեն գոյություն ունեցող հարցեր (ՄԻ ԿՐԿՆԻՐ դրանք և դրանց թեմաներն ուղղակիորեն)՝
 ${avoidList || 'Չկան'}`;
 
-  const rawText = await generateWithFallback({
-    preferredOrder: [FAST_MODEL, REASONING_MODEL],
-    contents: userPrompt,
-    systemInstruction,
-    thinkingLevel: ThinkingLevel.LOW,
-    responseSchema: {
-      type: Type.OBJECT,
-      properties: {
-        prompt: { type: Type.STRING, description: 'Հարցի հստակ, բարդ, ծուղակային ձևակերպումը հայերենով' },
-        optionA: { type: Type.STRING, description: 'ա տարբերակի տեքստը (առանց «ա)» նախածանցի)' },
-        optionB: { type: Type.STRING, description: 'բ տարբերակի տեքստը (առանց «բ)» նախածանցի)' },
-        optionG: { type: Type.STRING, description: 'գ տարբերակի տեքստը (առանց «գ)» նախածանցի)' },
-        optionD: { type: Type.STRING, description: 'դ տարբերակի տեքստը (առանց «դ)» նախածանցի)' },
-        correctOption: { type: Type.STRING, enum: ['ա', 'բ', 'գ', 'դ'] },
-        pageNumber: {
-          type: Type.INTEGER,
-          description: `Դասագրքի ստուգված էջի համարը (${validPages.join(', ')} էջերից կամ ${chapter.pageStart}–${chapter.pageEnd} տիրույթից)`,
-        },
-        explanation: {
-          type: Type.STRING,
-          description: 'Մանրամասն դասագրքային բացատրություն հայերենով՝ բացահայտելով ծուղակը և սխալ տարբերակների խնդիրը',
-        },
-      },
-      required: [
-        'prompt',
-        'optionA',
-        'optionB',
-        'optionG',
-        'optionD',
-        'correctOption',
-        'pageNumber',
-        'explanation',
-      ],
-    },
-  });
-
-  const parsed = parseJsonResponse<{
+  type McqParsed = {
     prompt: string;
     optionA: string;
     optionB: string;
@@ -594,7 +603,68 @@ ${avoidList || 'Չկան'}`;
     correctOption: 'ա' | 'բ' | 'գ' | 'դ';
     pageNumber: number;
     explanation: string;
-  }>(rawText);
+  };
+
+  const mcqSchema = {
+    type: Type.OBJECT,
+    properties: {
+      prompt: { type: Type.STRING, description: 'Հարցի հստակ, բարդ, տրամաբանական-գաղափարական ծուղակային ձևակերպումը հայերենով' },
+      optionA: { type: Type.STRING, description: 'ա տարբերակի տեքստը (առանց «ա)» նախածանցի)' },
+      optionB: { type: Type.STRING, description: 'բ տարբերակի տեքստը (առանց «բ)» նախածանցի)' },
+      optionG: { type: Type.STRING, description: 'գ տարբերակի տեքստը (առանց «գ)» նախածանցի)' },
+      optionD: { type: Type.STRING, description: 'դ տարբերակի տեքստը (առանց «դ)» նախածանցի)' },
+      correctOption: { type: Type.STRING, enum: ['ա', 'բ', 'գ', 'դ'] },
+      pageNumber: {
+        type: Type.INTEGER,
+        description: `Դասագրքի ստուգված էջի համարը (${validPages.join(', ')} էջերից կամ ${chapter.pageStart}–${chapter.pageEnd} տիրույթից)`,
+      },
+      explanation: {
+        type: Type.STRING,
+        description: 'Մանրամասն դասագրքային բացատրություն հայերենով՝ բացահայտելով ծուղակը և սխալ տարբերակների խնդիրը',
+      },
+    },
+    required: [
+      'prompt',
+      'optionA',
+      'optionB',
+      'optionG',
+      'optionD',
+      'correctOption',
+      'pageNumber',
+      'explanation',
+    ],
+  };
+
+  let parsed: McqParsed | null = null;
+  for (let tryIdx = 0; tryIdx < 2; tryIdx++) {
+    const rawText = await generateWithFallback({
+      preferredOrder: [FAST_MODEL, REASONING_MODEL],
+      contents:
+        tryIdx === 0
+          ? userPrompt
+          : `${userPrompt}\n\nՈՒՇԱԴՐՈՒԹՅՈՒՆ․ նախորդ փորձը մերժվեց, քանի որ պարունակում էր տեխնիկական/դասագրքի հեղինակների մասին հարց։ Կազմիր ԲԱՑԱՌԱՊԵՍ գաղափարական, տրամաբանական և բովանդակային հարց։`,
+      systemInstruction,
+      thinkingLevel: ThinkingLevel.LOW,
+      responseSchema: mcqSchema,
+    });
+    const candidate = parseJsonResponse<McqParsed>(rawText);
+    if (
+      !isForbiddenTechnicalQuestion([
+        candidate.prompt,
+        candidate.optionA,
+        candidate.optionB,
+        candidate.optionG,
+        candidate.optionD,
+      ])
+    ) {
+      parsed = candidate;
+      break;
+    }
+  }
+
+  if (!parsed) {
+    throw new Error('Չհաջողվեց կազմել բովանդակային քննական հարց։ Խնդրում ենք կրկին փորձել։');
+  }
 
   const clampedPage = validPages.includes(Number(parsed.pageNumber))
     ? Number(parsed.pageNumber)
