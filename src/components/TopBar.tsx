@@ -27,7 +27,7 @@ export function TopBar({ activeView, activeMistakesCount, onNavigate }: TopBarPr
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-surface/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:h-16 sm:px-6 lg:gap-8 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1640px] items-center justify-between gap-3 px-4 sm:px-6 lg:gap-8 lg:px-8">
         {/* Zone 1: Single-line Wordmark */}
         <button
           type="button"
@@ -38,15 +38,15 @@ export function TopBar({ activeView, activeMistakesCount, onNavigate }: TopBarPr
             aria-hidden="true"
             className="inline-block h-5 w-1 rounded-xs bg-ufar-crimson"
           />
-          <span className="font-editorial text-base font-bold tracking-tight text-ufar-navy sm:text-lg whitespace-nowrap">
-            UFAR Հասարակագիտություն
+          <span className="font-editorial text-lg font-bold tracking-tight text-ufar-navy sm:text-xl whitespace-nowrap">
+            UFAR
           </span>
         </button>
 
         {/* Zone 2: Desktop Single-Row Navigation */}
         <nav
           aria-label="Հիմնական նավիգացիա"
-          className="hidden md:flex items-center gap-6 lg:gap-8"
+          className="hidden md:flex items-center gap-4 lg:gap-8"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
@@ -58,20 +58,15 @@ export function TopBar({ activeView, activeMistakesCount, onNavigate }: TopBarPr
                 onClick={() => handleNavClick(item.id)}
                 className={`relative flex h-16 items-center gap-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'text-ufar-navy'
+                    ? 'text-ufar-navy font-semibold'
                     : 'text-ink-muted hover:text-ufar-navy'
                 }`}
               >
                 <span>{item.label}</span>
-                {item.id === 'mistakes' && activeMistakesCount > 0 && (
-                  <span className="font-mono text-xs font-semibold text-ufar-crimson tabular-nums">
-                    ({activeMistakesCount})
-                  </span>
-                )}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-0.5 bg-ufar-crimson"
+                    className="absolute inset-x-0 bottom-0 h-[2.5px] bg-ufar-crimson"
                   />
                 )}
               </button>
@@ -84,9 +79,9 @@ export function TopBar({ activeView, activeMistakesCount, onNavigate }: TopBarPr
           <button
             type="button"
             onClick={() => handleNavClick(activeView === 'exam' ? 'practice' : 'exam')}
-            className="hidden md:inline-flex min-h-10 items-center gap-2 rounded-md bg-ufar-navy px-4 text-xs font-semibold text-white transition-colors hover:bg-ufar-navy-hover whitespace-nowrap"
+            className="hidden md:inline-flex min-h-10 items-center gap-2 rounded-lg bg-ufar-crimson px-3.5 lg:px-4 text-xs font-semibold text-white transition-colors hover:bg-ufar-crimson-hover whitespace-nowrap"
           >
-            <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+            <ClipboardCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{activeView === 'exam' ? 'Գլուխ առ գլուխ' : 'Փորձնական քննություն'}</span>
           </button>
 

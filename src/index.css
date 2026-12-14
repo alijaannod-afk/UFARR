@@ -5,15 +5,15 @@
   --font-sans: "Noto Sans Armenian", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-ufar-navy: #13294B;
-  --color-ufar-navy-hover: #0E1F3A;
-  --color-ufar-crimson: #C8102E;
-  --color-ufar-crimson-hover: #A60D26;
-  --color-canvas: #F7F8FA;
+  --color-ufar-navy: #011C8E;
+  --color-ufar-navy-hover: #00156E;
+  --color-ufar-crimson: #EE2432;
+  --color-ufar-crimson-hover: #D21927;
+  --color-canvas: #FAFBFD;
   --color-surface: #FFFFFF;
-  --color-ink: #111827;
-  --color-ink-muted: #526071;
-  --color-hairline: #E2E7EE;
+  --color-ink: #0F172A;
+  --color-ink-muted: #64748B;
+  --color-hairline: #E6EAF2;
 }
 
 @layer base {
@@ -28,7 +28,7 @@
   }
 
   button, a, input, select, textarea {
-    outline-color: #13294B;
+    outline-color: #011C8E;
   }
 }
 

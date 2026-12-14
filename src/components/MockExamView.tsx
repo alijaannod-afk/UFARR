@@ -141,60 +141,45 @@ export function MockExamView({
     return (
       <div className="space-y-8">
         <section className="border-b border-hairline pb-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-ufar-crimson">
+          <h1 className="font-editorial text-2xl font-bold text-ufar-navy sm:text-3xl">
             Փորձնական քննություն
-          </p>
-          <h1 className="mt-1 font-editorial text-2xl font-bold text-ufar-navy sm:text-3xl">
-            UFAR ընդունելության քննության ձևաչափով թեստավորում
           </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-muted">
-            Յուրաքանչյուր թեստ կազմվում է UFAR-ի պաշտոնական կառուցվածքով՝ 1-ին հատված (1 միավոր),
-            2-րդ վերլուծական հատված (2 միավոր) և 3-րդ համապատասխանեցման հատված (4 միավոր)։ Բոլոր
-            սխալ պատասխաններն ավտոմատ ավելանում են Ձեր «Սխալների բանկում»։
-          </p>
         </section>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Full Official Mode */}
-          <article className="flex flex-col justify-between rounded-lg border border-ufar-navy/30 bg-surface p-6 sm:p-8">
+          <article className="flex flex-col justify-between rounded-xl border border-ufar-navy/30 bg-surface p-7 sm:p-9">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-ufar-crimson">
-                Պաշտոնական ձևաչափ
-              </p>
-              <h2 className="mt-2 font-editorial text-2xl font-bold text-ufar-navy">
-                Ամբողջական քննություն (100 միավոր)
+              <h2 className="font-editorial text-2xl font-bold text-ufar-navy">
+                Ամբողջական քննություն
               </h2>
-              <p className="mt-2 text-sm leading-6 text-ink-muted">
-                Ճշգրտորեն կրկնում է UFAR-ի իրական ընդունելության քննության ծավալը,
-                ժամանակաչափն ու միավորների բաշխումը։
-              </p>
 
-              <dl className="mt-6 grid grid-cols-3 gap-3 border-y border-hairline py-4 tabular-nums">
+              <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-hairline py-5 tabular-nums">
                 <div>
                   <dt className="text-xs text-ink-muted">Հարցեր</dt>
-                  <dd className="mt-1 font-mono text-xl font-bold text-ufar-navy">75</dd>
+                  <dd className="mt-1 font-mono text-2xl font-bold text-ufar-navy">75</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-ink-muted">Միավոր</dt>
-                  <dd className="mt-1 font-mono text-xl font-bold text-ufar-navy">100</dd>
+                  <dd className="mt-1 font-mono text-2xl font-bold text-ufar-crimson">100</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-ink-muted">Տևողություն</dt>
-                  <dd className="mt-1 text-xl font-bold text-ufar-navy">2ժ 30ր</dd>
+                  <dd className="mt-1 text-2xl font-bold text-ufar-navy">2ժ 30ր</dd>
                 </div>
               </dl>
 
-              <ul className="mt-5 space-y-2 text-sm text-ink-muted">
-                <li>1-ին հատված՝ 60 հարց × 1 միավոր = 60 միավոր</li>
-                <li>2-րդ հատված՝ 10 վերլուծական հարց × 2 միավոր = 20 միավոր</li>
-                <li>3-րդ հատված՝ 5 համապատասխանեցում × 4 միավոր = 20 միավոր</li>
+              <ul className="mt-5 space-y-2 text-sm text-ink-muted tabular-nums">
+                <li>1-ին հատված՝ 60 × 1 մ</li>
+                <li>2-րդ հատված՝ 10 × 2 մ</li>
+                <li>3-րդ հատված՝ 5 × 4 մ</li>
               </ul>
             </div>
 
             <button
               type="button"
               onClick={() => startExam('full')}
-              className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-ufar-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-ufar-navy-hover"
+              className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-ufar-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-ufar-navy-hover"
             >
               Սկսել ամբողջական քննությունը
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -202,45 +187,38 @@ export function MockExamView({
           </article>
 
           {/* Express Mode */}
-          <article className="flex flex-col justify-between rounded-lg border border-hairline bg-surface p-6 sm:p-8">
+          <article className="flex flex-col justify-between rounded-xl border border-hairline bg-surface p-7 sm:p-9">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-ufar-navy">
-                Արագ ստուգում
-              </p>
-              <h2 className="mt-2 font-editorial text-2xl font-bold text-ufar-navy">
-                Էքսպրես քննություն (40 միավոր)
+              <h2 className="font-editorial text-2xl font-bold text-ufar-navy">
+                Էքսպրես քննություն
               </h2>
-              <p className="mt-2 text-sm leading-6 text-ink-muted">
-                Կրճատված տարբերակ՝ նույն 3 հատվածների համամասնությամբ և բարդության սանդղակով՝
-                ամենօրյա ինքնաստուգման համար։
-              </p>
 
-              <dl className="mt-6 grid grid-cols-3 gap-3 border-y border-hairline py-4 tabular-nums">
+              <dl className="mt-6 grid grid-cols-3 gap-4 border-y border-hairline py-5 tabular-nums">
                 <div>
                   <dt className="text-xs text-ink-muted">Հարցեր</dt>
-                  <dd className="mt-1 font-mono text-xl font-bold text-ufar-navy">25</dd>
+                  <dd className="mt-1 font-mono text-2xl font-bold text-ufar-navy">25</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-ink-muted">Միավոր</dt>
-                  <dd className="mt-1 font-mono text-xl font-bold text-ufar-navy">40</dd>
+                  <dd className="mt-1 font-mono text-2xl font-bold text-ufar-crimson">40</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-ink-muted">Տևողություն</dt>
-                  <dd className="mt-1 text-xl font-bold text-ufar-navy">45 ր</dd>
+                  <dd className="mt-1 text-2xl font-bold text-ufar-navy">45 ր</dd>
                 </div>
               </dl>
 
-              <ul className="mt-5 space-y-2 text-sm text-ink-muted">
-                <li>1-ին հատված՝ 16 հարց × 1 միավոր = 16 միավոր</li>
-                <li>2-րդ հատված՝ 6 վերլուծական հարց × 2 միավոր = 12 միավոր</li>
-                <li>3-րդ հատված՝ 3 համապատասխանեցում × 4 միավոր = 12 միավոր</li>
+              <ul className="mt-5 space-y-2 text-sm text-ink-muted tabular-nums">
+                <li>1-ին հատված՝ 16 × 1 մ</li>
+                <li>2-րդ հատված՝ 6 × 2 մ</li>
+                <li>3-րդ հատված՝ 3 × 4 մ</li>
               </ul>
             </div>
 
             <button
               type="button"
               onClick={() => startExam('express')}
-              className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ufar-navy bg-surface px-5 text-sm font-semibold text-ufar-navy transition-colors hover:bg-ufar-navy hover:text-white"
+              className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-ufar-navy bg-surface px-5 text-sm font-semibold text-ufar-navy transition-colors hover:bg-ufar-navy hover:text-white"
             >
               Սկսել էքսպրես քննությունը
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -325,7 +303,7 @@ export function MockExamView({
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Active Question */}
-          <div className="space-y-4 lg:col-span-8">
+          <div className="space-y-4 lg:col-span-9">
             <QuestionCard
               key={activeQuestion.id}
               question={activeQuestion}
@@ -344,7 +322,7 @@ export function MockExamView({
                 type="button"
                 disabled={currentIndex === 0}
                 onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-hairline bg-surface px-4 text-sm font-medium text-ufar-navy disabled:opacity-40"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-hairline bg-surface px-5 text-sm font-medium text-ufar-navy disabled:opacity-40"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Նախորդը
@@ -358,14 +336,14 @@ export function MockExamView({
                     [activeQuestion.id]: !prev[activeQuestion.id],
                   }))
                 }
-                className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-medium ${
+                className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 text-sm font-medium ${
                   isFlagged
                     ? 'border-ufar-crimson bg-red-50 text-ufar-crimson'
                     : 'border-hairline bg-surface text-ink-muted hover:text-ufar-navy'
                 }`}
               >
                 <Flag className="h-4 w-4" aria-hidden="true" />
-                {isFlagged ? 'Նշված է վերանայման' : 'Նշել վերանայման'}
+                {isFlagged ? 'Նշված է' : 'Նշել'}
               </button>
 
               <button
@@ -374,7 +352,7 @@ export function MockExamView({
                 onClick={() =>
                   setCurrentIndex((i) => Math.min(examSpec.questions.length - 1, i + 1))
                 }
-                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-ufar-navy px-4 text-sm font-medium text-white disabled:opacity-40"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ufar-navy px-5 text-sm font-medium text-white disabled:opacity-40"
               >
                 Հաջորդը
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -383,14 +361,11 @@ export function MockExamView({
           </div>
 
           {/* Question Palette Grid */}
-          <aside className="rounded-lg border border-hairline bg-surface p-4 lg:col-span-4">
+          <aside className="rounded-xl border border-hairline bg-surface p-5 lg:col-span-3">
             <h2 className="font-sans text-sm font-semibold text-ufar-navy">
-              Հարցերի նավիգացիա
+              Հարցեր
             </h2>
-            <p className="mt-1 text-xs text-ink-muted">
-              Կապույտ՝ պատասխանված · Կարմիր եզրագիծ՝ նշված վերանայման
-            </p>
-            <div className="mt-3 grid grid-cols-5 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
+            <div className="mt-3.5 grid grid-cols-5 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
               {examSpec.questions.map((q, idx) => {
                 const ans = answers[q.id];
                 const isAnswered =
@@ -403,7 +378,7 @@ export function MockExamView({
                     key={q.id}
                     type="button"
                     onClick={() => setCurrentIndex(idx)}
-                    className={`h-9 rounded border font-mono text-xs font-semibold tabular-nums transition-colors ${
+                    className={`h-9 rounded-md border font-mono text-xs font-semibold tabular-nums transition-colors ${
                       isCurrent
                         ? 'border-ufar-navy bg-ufar-navy text-white'
                         : isAnswered

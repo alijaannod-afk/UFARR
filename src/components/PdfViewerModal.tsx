@@ -72,7 +72,7 @@ export function PdfViewerModal({ target, onClose }: PdfViewerModalProps) {
       onClick={onClose}
     >
       <div
-        className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-hairline bg-surface shadow-2xl"
+        className="flex h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl border border-hairline bg-surface shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-canvas px-4 py-3 sm:px-6">
@@ -169,9 +169,9 @@ export function PdfViewerModal({ target, onClose }: PdfViewerModalProps) {
             />
           ) : (
             <div className="h-full overflow-y-auto px-5 py-6 sm:px-10">
-              <div className="mx-auto max-w-3xl rounded-lg border border-hairline bg-surface p-6">
+              <div className="mx-auto max-w-4xl rounded-xl border border-hairline bg-surface p-7">
                 <p className="mb-3 text-xs font-medium text-ink-muted">
-                  {book.fullTitle} · {book.authors} · Էջ {activePage}
+                  {book.shortTitle} · Էջ {activePage}
                 </p>
                 {loadingText ? (
                   <p className="text-sm text-ink-muted">Բեռնվում է դասագրքի էջի տեքստը...</p>

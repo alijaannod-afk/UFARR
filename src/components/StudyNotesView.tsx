@@ -43,20 +43,11 @@ export function StudyNotesView({
 
   return (
     <div className="space-y-6">
-      {/* Header & Search */}
-      <section className="flex flex-col justify-between gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-end">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-ufar-crimson">
-            Կոնսպեկտների գրադարան
-          </p>
-          <h1 className="mt-1 font-editorial text-2xl font-bold text-ufar-navy sm:text-3xl">
-            Դասերի տեսական ամփոփումներ և դասագրքերի էջեր
-          </h1>
-          <p className="mt-1.5 text-sm text-ink-muted">
-            Յուրաքանչյուր կոնսպեկտ ներառում է առանցքային փաստերը, եզրույթները, UFAR-ի քննական
-            շեշտադրումները և ուղիղ հղումը դասագրքի համապատասխան PDF էջին։
-          </p>
-        </div>
+      {/* Minimal Header & Search */}
+      <section className="flex flex-col justify-between gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-center">
+        <h1 className="font-editorial text-2xl font-bold text-ufar-navy sm:text-3xl">
+          Կոնսպեկտներ
+        </h1>
 
         <div className="relative w-full lg:w-80">
           <label htmlFor="notes-search-input" className="sr-only">
@@ -71,8 +62,8 @@ export function StudyNotesView({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Որոնել թեմա, եզրույթ կամ մտածող..."
-            className="min-h-11 w-full rounded-md border border-hairline bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ufar-navy focus:outline-none"
+            placeholder="Որոնել թեմա կամ եզրույթ..."
+            className="min-h-11 w-full rounded-lg border border-hairline bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ufar-navy focus:outline-none"
           />
         </div>
       </section>
@@ -83,13 +74,13 @@ export function StudyNotesView({
           <button
             type="button"
             onClick={() => setSelectedTextbook('all')}
-            className={`min-h-10 rounded-md border px-4 text-xs font-semibold transition-colors ${
+            className={`min-h-10 rounded-lg border px-4 text-xs font-semibold transition-colors whitespace-nowrap ${
               selectedTextbook === 'all'
                 ? 'border-ufar-navy bg-ufar-navy text-white'
                 : 'border-hairline bg-surface text-ink-muted hover:text-ufar-navy'
             }`}
           >
-            Բոլոր 3 դասագրքերը ({LESSON_NOTES.length})
+            Բոլորը ({LESSON_NOTES.length})
           </button>
           {TEXTBOOK_LIST.map((book) => {
             const count = LESSON_NOTES.filter((n) => n.textbookId === book.id).length;
@@ -99,7 +90,7 @@ export function StudyNotesView({
                 key={book.id}
                 type="button"
                 onClick={() => setSelectedTextbook(book.id)}
-                className={`min-h-10 rounded-md border px-4 text-xs font-semibold transition-colors ${
+                className={`min-h-10 rounded-lg border px-4 text-xs font-semibold transition-colors whitespace-nowrap ${
                   active
                     ? 'border-ufar-navy bg-ufar-navy text-white'
                     : 'border-hairline bg-surface text-ink-muted hover:text-ufar-navy'
@@ -112,18 +103,16 @@ export function StudyNotesView({
         </div>
 
         <span className="text-xs font-medium text-ink-muted tabular-nums">
-          Ցուցադրվում է {filteredNotes.length} կոնսպեկտ
+          {filteredNotes.length} կոնսպեկտ
         </span>
       </div>
 
       {selectedTextbook === 'all' ? (
-        <p className="rounded-md border border-hairline bg-canvas px-4 py-2.5 text-xs leading-5 text-ink-muted">
-          Ըստ UFAR-ի քննական ծրագրի՝ բացառված են 10-րդ դասարանի 3-րդ և 4-րդ թեմաները, ինչպես նաև 11-րդ դասարանի 2-րդ թեման։
+        <p className="text-xs text-ink-muted">
+          Քննական ծրագրից բացառված են 10-րդ դասարանի 3–4-րդ և 11-րդ դասարանի 2-րդ թեմաները։
         </p>
       ) : EXCLUDED_SCOPE_NOTES[selectedTextbook] ? (
-        <p className="rounded-md border border-hairline bg-canvas px-4 py-2.5 text-xs leading-5 text-ink-muted">
-          {EXCLUDED_SCOPE_NOTES[selectedTextbook]}
-        </p>
+        <p className="text-xs text-ink-muted">{EXCLUDED_SCOPE_NOTES[selectedTextbook]}</p>
       ) : null}
 
       {/* Study Notes Grid */}
@@ -142,16 +131,15 @@ export function StudyNotesView({
             return (
               <article
                 key={note.id}
-                className="flex flex-col justify-between rounded-lg border border-hairline bg-surface p-6"
+                className="flex flex-col justify-between rounded-xl border border-hairline bg-surface p-7"
               >
                 <div>
-                  {/* Unboxed inline metadata */}
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
                     <span>
                       <strong className="font-semibold text-ufar-navy">{book.shortTitle}</strong> ·{' '}
-                      {chapter ? chapter.number : note.code} · {note.code}
+                      {chapter ? chapter.number : note.code}
                     </span>
-                    <span className="font-semibold text-ufar-navy tabular-nums">
+                    <span className="font-mono font-semibold text-ufar-crimson tabular-nums">
                       էջ {note.pageStart}–{note.pageEnd}
                     </span>
                   </div>
@@ -203,7 +191,6 @@ export function StudyNotesView({
                   </div>
                 </div>
 
-                {/* Direct Actions: Open Exact PDF Page & Practice Chapter */}
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
                   <button
                     type="button"
@@ -214,18 +201,18 @@ export function StudyNotesView({
                         topicTitle: `${note.code} · ${note.title}`,
                       })
                     }
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-ufar-navy/30 bg-canvas px-3.5 text-xs font-semibold text-ufar-navy transition-colors hover:bg-ufar-navy hover:text-white"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-ufar-navy/30 bg-canvas px-4 text-xs font-semibold text-ufar-navy transition-colors hover:bg-ufar-navy hover:text-white"
                   >
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                    Բացել դասագրքի էջ {note.pageStart}-ը (PDF)
+                    PDF · էջ {note.pageStart}
                   </button>
 
                   <button
                     type="button"
                     onClick={() => onPracticeChapter(note.chapterId, note.textbookId)}
-                    className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-ufar-navy hover:underline"
+                    className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-ufar-navy hover:text-ufar-crimson transition-colors"
                   >
-                    Մարզվել գլխի հարցերով
+                    Մարզվել
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>

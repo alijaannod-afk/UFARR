@@ -183,19 +183,15 @@ export function MistakesBankView({
 
   return (
     <div className="space-y-6">
-      {/* Header Row */}
-      <section className="flex flex-col justify-between gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-end">
+      {/* Minimal Header Row */}
+      <section className="flex flex-col justify-between gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-center">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-ufar-crimson">
+          <h1 className="font-editorial text-2xl font-bold text-ufar-navy sm:text-3xl">
             Սխալների բանկ
-          </p>
-          <h1 className="mt-1 font-editorial text-2xl font-bold text-ufar-navy sm:text-3xl">
-            Բաց թողնված հարցերի վերլուծություն և ամրապնդում
           </h1>
-          <p className="mt-1.5 text-sm text-ink-muted tabular-nums">
-            Ակտիվ սխալներ՝ <strong className="font-mono text-ufar-crimson">{activeMistakes.length}</strong>{' '}
-            · Արդեն ուղղված և ամրապնդված՝{' '}
-            <strong className="font-mono text-emerald-800">{resolvedCount}</strong>
+          <p className="mt-1 text-xs text-ink-muted tabular-nums">
+            Ակտիվ՝ <strong className="font-mono text-ufar-crimson">{activeMistakes.length}</strong>{' '}
+            · Ուղղված՝ <strong className="font-mono text-ufar-navy">{resolvedCount}</strong>
           </p>
         </div>
 
@@ -206,7 +202,7 @@ export function MistakesBankView({
                 type="button"
                 disabled={guidanceLoading}
                 onClick={handleRequestGuidance}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-ufar-navy/30 bg-surface px-4 text-sm font-semibold text-ufar-navy hover:bg-canvas disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-ufar-navy/30 bg-surface px-4 text-sm font-semibold text-ufar-navy hover:bg-canvas disabled:opacity-60 whitespace-nowrap"
               >
                 {guidanceLoading ? (
                   <>
@@ -216,7 +212,7 @@ export function MistakesBankView({
                 ) : (
                   <>
                     <Sparkles className="h-4 w-4 text-ufar-crimson" aria-hidden="true" />
-                    Անհատական ուղղորդում (Gemini AI)
+                    AI ուղղորդում
                   </>
                 )}
               </button>
@@ -225,10 +221,10 @@ export function MistakesBankView({
                 type="button"
                 onClick={() => startRetakeSession(filteredMistakes.map((m) => m.questionId))}
                 disabled={filteredMistakes.length === 0}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-ufar-navy px-5 text-sm font-semibold text-white hover:bg-ufar-navy-hover disabled:opacity-50"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ufar-navy px-5 text-sm font-semibold text-white hover:bg-ufar-navy-hover disabled:opacity-50 whitespace-nowrap"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                Անցնել սխալների վրայով ({filteredMistakes.length})
+                Կրկնել ({filteredMistakes.length})
               </button>
             </>
           )}
@@ -327,19 +323,15 @@ export function MistakesBankView({
         </div>
       )}
 
-      {/* Mistakes List or Empty State */}
+      {/* Mistakes List or Minimal Empty State */}
       {filteredMistakes.length === 0 ? (
-        <div className="rounded-lg border border-hairline bg-surface p-8 text-center">
-          <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-700" aria-hidden="true" />
+        <div className="rounded-xl border border-hairline bg-surface p-10 text-center">
+          <CheckCircle2 className="mx-auto h-7 w-7 text-ufar-navy" aria-hidden="true" />
           <h2 className="mt-3 font-editorial text-xl font-bold text-ufar-navy">
             {activeMistakes.length === 0
-              ? 'Սխալների բանկը դատարկ է'
-              : 'Ընտրված դասագրքից ակտիվ սխալներ չկան'}
+              ? 'Սխալներ դեռ չկան'
+              : 'Այս դասագրքից սխալներ չկան'}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-ink-muted">
-            Երբ գլուխ առ գլուխ պրակտիկայում կամ փորձնական քննության ժամանակ սխալվեք որևէ հարցում,
-            այն ավտոմատ կհավաքվի այստեղ՝ հետագա կրկնության համար։
-          </p>
         </div>
       ) : (
         <ul className="space-y-3">

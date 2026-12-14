@@ -1,0 +1,3764 @@
+{
+  "version": 1,
+  "students": {
+    "default": {
+      "slug": "default",
+      "displayName": "Դիմորդ",
+      "createdAt": "2026-12-14T17:02:11.484Z",
+      "lastActiveAt": "2026-12-14T18:29:47.305Z",
+      "totalAnswered": 80,
+      "totalCorrect": 4,
+      "totalPointsEarned": 6,
+      "totalPointsPossible": 105,
+      "chapterProgress": {
+        "g11-ch1": {
+          "chapterId": "g11-ch1",
+          "answeredIds": [
+            "q1-001",
+            "q1-002",
+            "q1-004",
+            "q1-008",
+            "q1-009",
+            "q1-072",
+            "q1-019",
+            "q1-010",
+            "q1-035",
+            "q1-013",
+            "q1-055",
+            "q1-074",
+            "q1-076",
+            "q1-023",
+            "q1-040",
+            "q1-027",
+            "q1-073",
+            "q1-039",
+            "q1-078",
+            "q1-033",
+            "q1-038",
+            "q1-049",
+            "q1-075",
+            "q1-011",
+            "q1-044",
+            "q1-037",
+            "q1-077",
+            "q1-050",
+            "q1-042",
+            "q1-059",
+            "q1-017",
+            "q1-079",
+            "q1-014",
+            "q1-085",
+            "q2-010",
+            "q2-022",
+            "q2-006",
+            "q2-002",
+            "q2-012",
+            "q3-006",
+            "q3-011"
+          ],
+          "correctIds": [
+            "q1-001",
+            "q1-002",
+            "q1-072"
+          ],
+          "attempts": 42,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g9-ch1": {
+          "chapterId": "g9-ch1",
+          "answeredIds": [
+            "q1-003",
+            "q1-047",
+            "q1-081",
+            "q1-051",
+            "q1-025"
+          ],
+          "correctIds": [
+            "q1-003"
+          ],
+          "attempts": 5,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g9-ch2": {
+          "chapterId": "g9-ch2",
+          "answeredIds": [
+            "q1-005"
+          ],
+          "correctIds": [],
+          "attempts": 1,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g11-ch5": {
+          "chapterId": "g11-ch5",
+          "answeredIds": [
+            "q1-053",
+            "q1-029",
+            "q1-045",
+            "q1-030",
+            "q2-014",
+            "q2-007",
+            "q3-008"
+          ],
+          "correctIds": [],
+          "attempts": 7,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g9-ch6": {
+          "chapterId": "g9-ch6",
+          "answeredIds": [
+            "q1-043",
+            "q1-041",
+            "q1-046"
+          ],
+          "correctIds": [],
+          "attempts": 3,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g10-ch1": {
+          "chapterId": "g10-ch1",
+          "answeredIds": [
+            "q1-067",
+            "q1-066"
+          ],
+          "correctIds": [],
+          "attempts": 2,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g10-ch2": {
+          "chapterId": "g10-ch2",
+          "answeredIds": [
+            "q1-057",
+            "q1-090",
+            "q1-070",
+            "q1-091",
+            "q1-054",
+            "q1-088"
+          ],
+          "correctIds": [],
+          "attempts": 6,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g11-ch3": {
+          "chapterId": "g11-ch3",
+          "answeredIds": [
+            "q1-022",
+            "q1-021",
+            "q1-093"
+          ],
+          "correctIds": [],
+          "attempts": 3,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g11-ch4": {
+          "chapterId": "g11-ch4",
+          "answeredIds": [
+            "q1-094",
+            "q2-008"
+          ],
+          "correctIds": [],
+          "attempts": 2,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g11-ch6": {
+          "chapterId": "g11-ch6",
+          "answeredIds": [
+            "q1-031",
+            "q1-063",
+            "q1-048",
+            "q1-062",
+            "q2-030",
+            "q2-019",
+            "q3-007",
+            "q3-009"
+          ],
+          "correctIds": [],
+          "attempts": 8,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "g9-ch4": {
+          "chapterId": "g9-ch4",
+          "answeredIds": [
+            "q1-065"
+          ],
+          "correctIds": [],
+          "attempts": 1,
+          "lastPracticedAt": "2026-12-14T17:38:58.157Z"
+        }
+      },
+      "mistakes": {
+        "q1-004": {
+          "questionId": "q1-004",
+          "questionSnapshot": {
+            "id": "q1-004",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l1",
+            "topicTitle": "Իրավունքի աղբյուրներ",
+            "pageNumber": 6,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 4",
+            "prompt": "Պետության կողմից որպես հասարակական հարաբերությունների կարգավորման միջոց ճանաչված սովորույթը կոչվում է․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "իրավական"
+              },
+              {
+                "key": "բ",
+                "text": "սոցիալական"
+              },
+              {
+                "key": "գ",
+                "text": "իրավապահպան"
+              },
+              {
+                "key": "դ",
+                "text": "այլընտրանքային"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Պետության կողմից ճանաչված և հարկադրանքով երաշխավորված սովորույթը իրավական սովորույթ է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:36:49.190Z"
+        },
+        "q1-008": {
+          "questionId": "q1-008",
+          "questionSnapshot": {
+            "id": "q1-008",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Դատավորների կարգավիճակը",
+            "pageNumber": 41,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 8",
+            "prompt": "Դատավորների թեկնածուներին ներկայացվող պահանջներն ապահովում են դատավորների՝",
+            "options": [
+              {
+                "key": "ա",
+                "text": "անկողմնակալությունը"
+              },
+              {
+                "key": "բ",
+                "text": "անկախությունը"
+              },
+              {
+                "key": "գ",
+                "text": "անձեռնմխելիությունը"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ են ա և բ պատասխանները"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Թեկնածուներին ներկայացվող խիստ պահանջներն ապահովում են դատավորների թե՛ անկողմնակալությունը, թե՛ անկախությունը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:36:59.659Z"
+        },
+        "q1-009": {
+          "questionId": "q1-009",
+          "questionSnapshot": {
+            "id": "q1-009",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l3",
+            "topicTitle": "Փաստաբանական պալատ",
+            "pageNumber": 39,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 9",
+            "prompt": "Փաստաբանական պալատը՝",
+            "options": [
+              {
+                "key": "ա",
+                "text": "անկախ կազմակերպություն է"
+              },
+              {
+                "key": "բ",
+                "text": "ինքնակառավարվող կազմակերպություն է"
+              },
+              {
+                "key": "գ",
+                "text": "ստորադասության մեթոդով կառուցված կազմակերպություն է"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ են ա և բ պատասխանները"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Փաստաբանական պալատը անկախ և ինքնակառավարվող ոչ կառավարական կազմակերպություն է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:37:12.339Z"
+        },
+        "q1-019": {
+          "questionId": "q1-019",
+          "questionSnapshot": {
+            "id": "q1-019",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l1",
+            "topicTitle": "Իրավական կարգավորման ձևեր",
+            "pageNumber": 7,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 20",
+            "prompt": "Իրավական կարգավորման ո՞ր ձևն է առկա օրինակում․ «Պետական մարմինները գրանցում են անշարժ գույքի նկատմամբ մարդկանց սեփականության իրավունքը և տալիս վկայական»։",
+            "options": [
+              {
+                "key": "ա",
+                "text": "իրավաստեղծ"
+              },
+              {
+                "key": "բ",
+                "text": "իրավակիրառ"
+              },
+              {
+                "key": "գ",
+                "text": "իրավապահպան"
+              },
+              {
+                "key": "դ",
+                "text": "իրավապաշտպան"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Կոնկրետ քաղաքացու նկատմամբ իրավական նորմի կիրառմամբ վկայական տալը իրավակիրառ գործունեություն է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-005": {
+          "questionId": "q1-005",
+          "questionSnapshot": {
+            "id": "q1-005",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade9",
+            "chapterId": "g9-ch2",
+            "lessonId": "g9-l4",
+            "topicTitle": "Օրենսդրական գործընթաց",
+            "pageNumber": 48,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 5",
+            "prompt": "Ո՞րը օրենսդրական գործընթացի փուլ չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "օրենսդրական նախաձեռնության փուլ"
+              },
+              {
+                "key": "բ",
+                "text": "օրինագծի քննարկման և ընդունման փուլ"
+              },
+              {
+                "key": "գ",
+                "text": "ընդունված օրենքի մեկնաբանման փուլ"
+              },
+              {
+                "key": "դ",
+                "text": "ընդունված օրենքի ՀՀ նախագահի կողմից ստորագրման և հրապարակման փուլ"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Օրենսդրական գործընթացն ավարտվում է օրենքի ստորագրմամբ ու հրապարակմամբ. մեկնաբանումը փուլ չէ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "դ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-053": {
+          "questionId": "q1-053",
+          "questionSnapshot": {
+            "id": "q1-053",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch5",
+            "lessonId": "g11-l13",
+            "topicTitle": "Տարածաշրջանային պայմանագրեր",
+            "pageNumber": 163,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 20",
+            "prompt": "Ներկայացված տարբերակներից ո՞րն է հանդիսանում տարածաշրջանային պայմանագիր․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Քաղաքացիական և քաղաքական իրավունքների մասին միջազգային դաշնագիրը (1966)"
+              },
+              {
+                "key": "բ",
+                "text": "Տնտեսական, սոցիալական ու մշակութային իրավունքների մասին միջազգային դաշնագիրը (1966)"
+              },
+              {
+                "key": "գ",
+                "text": "Մարդու և ժողովուրդների իրավունքների աֆրիկյան խարտիան (1981)"
+              },
+              {
+                "key": "դ",
+                "text": "Մարդու և քաղաքացու իրավունքների հռչակագիրը (1789)"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Աֆրիկյան խարտիան (1981) տարածաշրջանային միջազգային պայմանագիր է, մինչդեռ 1966 թ. դաշնագրերը համընդհանուր են։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-043": {
+          "questionId": "q1-043",
+          "questionSnapshot": {
+            "id": "q1-043",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade9",
+            "chapterId": "g9-ch6",
+            "lessonId": "g9-l9",
+            "topicTitle": "Որդեգրում",
+            "pageNumber": 136,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 53",
+            "prompt": "Որդեգրում կարող են իրականացնել․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "միայն երեխայի արյունակից ազգականները"
+              },
+              {
+                "key": "բ",
+                "text": "միայն երեխայի հետ արյունակցական առնչություն չունեցող անձինք"
+              },
+              {
+                "key": "գ",
+                "text": "միայն կողմնակի անձինք"
+              },
+              {
+                "key": "դ",
+                "text": "երեխայի արյունակցական հարազատները, ինչպես նաև կողմնակի անձինք"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Որդեգրում կարող են իրականացնել թե՛ երեխայի արյունակցական հարազատները, թե՛ կողմնակի անձինք։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-041": {
+          "questionId": "q1-041",
+          "questionSnapshot": {
+            "id": "q1-041",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade9",
+            "chapterId": "g9-ch6",
+            "lessonId": "g9-l9",
+            "topicTitle": "Երեխայի իրավական կարգավիճակ",
+            "pageNumber": 133,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 51",
+            "prompt": "Երեխան․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "իրավունակ է"
+              },
+              {
+                "key": "բ",
+                "text": "գործունակ է"
+              },
+              {
+                "key": "գ",
+                "text": "գործունակ և իրավունակ է"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ պատասխանը բացակայում է"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Երեխան ծննդյան պահից իրավունակ է, սակայն լրիվ գործունակ է դառնում 18 տարեկանում։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-010": {
+          "questionId": "q1-010",
+          "questionSnapshot": {
+            "id": "q1-010",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Սահմանադրական դատարանի լիազորություններ",
+            "pageNumber": 44,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 10",
+            "prompt": "Սահմանադրական դատարանը լուծում է՝",
+            "options": [
+              {
+                "key": "ա",
+                "text": "հանրաքվեների հետ կապված վեճերը"
+              },
+              {
+                "key": "բ",
+                "text": "ընտրողների ցուցակների հետ կապված վեճերը"
+              },
+              {
+                "key": "գ",
+                "text": "ՀՀ նախագահի ընտրությունների արդյունքներով ընդունված որոշումների հետ կապված վեճերը"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ են ա և գ պատասխանները"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Սահմանադրական դատարանը լուծում է հանրաքվեների և համապետական ընտրությունների արդյունքների վեճերը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-067": {
+          "questionId": "q1-067",
+          "questionSnapshot": {
+            "id": "q1-067",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade10",
+            "chapterId": "g10-ch1",
+            "lessonId": "g10-l2",
+            "topicTitle": "Բարու և ճշմարտի հարաբերակցությունը (Դավիթ Անհաղթ)",
+            "pageNumber": 16,
+            "sourceLabel": "Դասագիրք 10 · Թեմա 1.3 (էջ 16)",
+            "prompt": "Հայ փիլիսոփա Դավիթ Անհաղթի համաձայն՝ Բարու և Ճշմարտի հարաբերակցության վերաբերյալ ո՞ր տրամաբանական պնդումն է ճիշտ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Ամեն բարի բան ճշմարիտ է, բայց ամեն ճշմարիտ բան բարի չէ"
+              },
+              {
+                "key": "բ",
+                "text": "Ամեն ճշմարիտ բան բարի է, բայց ամեն բարի բան ճշմարիտ չէ, քանի որ Բարին նպատակ է, իսկ Ճշմարիտը՝ միջոց"
+              },
+              {
+                "key": "գ",
+                "text": "Ճշմարիտը գերադասելի է Բարուց, քանի որ գիտական ճանաչողությունը վեր է բարոյական նպատակից"
+              },
+              {
+                "key": "դ",
+                "text": "Բարին և Ճշմարիտը լիովին նույնական և փոխարինելի հասկացություններ են"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Դավիթ Անհաղթը Բարին գերադասում էր Ճշմարտից՝ շեշտելով, որ ամեն ճշմարիտ բան բարի է, բայց ոչ ամեն բարի բան է ճշմարիտ. Բարին վերջնանպատակն է, իսկ Ճշմարիտը՝ դրան տանող միջոցը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-035": {
+          "questionId": "q1-035",
+          "questionSnapshot": {
+            "id": "q1-035",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Միջանկյալ դատական ակտերի վերանայում (ծուղակային)",
+            "pageNumber": 43,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 22",
+            "prompt": "Միջանկյալ դատական ակտերը վերաքննիչ դատարանը վերանայում է․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "ցանկացած բողոքի դեպքում"
+              },
+              {
+                "key": "բ",
+                "text": "օրենքով նախատեսված բացառիկ դեպքերում"
+              },
+              {
+                "key": "գ",
+                "text": "դատախազի պահանջով"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ պատասխանը բացակայում է"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Վերաքննիչ դատարանը գործն ըստ էության չլուծող՝ միջանկյալ դատական ակտերը վերանայում է ոչ թե ցանկացած բողոքով, այլ միայն օրենքով ուղղակիորեն նախատեսված բացառիկ դեպքերում։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-057": {
+          "questionId": "q1-057",
+          "questionSnapshot": {
+            "id": "q1-057",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade10",
+            "chapterId": "g10-ch2",
+            "lessonId": "g10-l4",
+            "topicTitle": "Ազատականության սկզբունքներ",
+            "pageNumber": 33,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 41",
+            "prompt": "Ներկայացված տարբերակներից ո՞րն ազատականության հիմնական գաղափարներից և սկզբունքներից չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "իշխանությունների բաժանում"
+              },
+              {
+                "key": "բ",
+                "text": "համընդհանուր ընտրական իրավունք"
+              },
+              {
+                "key": "գ",
+                "text": "հասարակության աստիճանակարգություն"
+              },
+              {
+                "key": "դ",
+                "text": "հավասար հնարավորություններ"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Հասարակության աստիճանակարգությունը հակասում է ազատականության իրավահավասարության սկզբունքին։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-029": {
+          "questionId": "q1-029",
+          "questionSnapshot": {
+            "id": "q1-029",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch5",
+            "lessonId": "g11-l12",
+            "topicTitle": "Խաղաղության փիլիսոփայություն",
+            "pageNumber": 153,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 34",
+            "prompt": "Ինչո՞վ էր պայմանավորում Ի. Կանտը խաղաղության դարաշրջանի հաստատումը․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "կառավարման հանրապետական ձևի տարածումով"
+              },
+              {
+                "key": "բ",
+                "text": "կառավարման խորհրդարանական ձևի տարածումով"
+              },
+              {
+                "key": "գ",
+                "text": "կառավարման միապետական ձևի տարածումով"
+              },
+              {
+                "key": "դ",
+                "text": "կառավարման ժողովրդավարական ձևի տարածումով"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Կանտը խաղաղության դարաշրջանի հիմք էր համարում կառավարման հանրապետական ձևի տարածումը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-013": {
+          "questionId": "q1-013",
+          "questionSnapshot": {
+            "id": "q1-013",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l3",
+            "topicTitle": "Դատախազության գործառույթներ",
+            "pageNumber": 36,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 13",
+            "prompt": "Ինչպիսի՞ հայց կարող է հարուցել դատախազությունը․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "պետական շահերի պաշտպանության"
+              },
+              {
+                "key": "բ",
+                "text": "քաղաքացիական շահերի պաշտպանության"
+              },
+              {
+                "key": "գ",
+                "text": "դատավարության մասնակիցների շահերի պաշտպանության"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ են ա և բ պատասխանները"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Դատախազությունը օրենքով նախատեսված դեպքերում հարուցում է պետական շահերի պաշտպանության հայց։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-055": {
+          "questionId": "q1-055",
+          "questionSnapshot": {
+            "id": "q1-055",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l1",
+            "topicTitle": "Մասնավոր և հանրային իրավունք",
+            "pageNumber": 6,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 30",
+            "prompt": "Մասնավոր իրավունք է․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "սահմանադրական իրավունքը"
+              },
+              {
+                "key": "բ",
+                "text": "վարչական իրավունքը"
+              },
+              {
+                "key": "գ",
+                "text": "քրեական իրավունքը"
+              },
+              {
+                "key": "դ",
+                "text": "քաղաքացիական իրավունքը"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Քաղաքացիական իրավունքը մասնավոր իրավունքի հիմնական ճյուղն է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-047": {
+          "questionId": "q1-047",
+          "questionSnapshot": {
+            "id": "q1-047",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade9",
+            "chapterId": "g9-ch1",
+            "lessonId": "g9-l1",
+            "topicTitle": "Հայոց առաջին սահմանադրություն",
+            "pageNumber": 5,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 58",
+            "prompt": "Հայոց պետականությունների պատմության մեջ ե՞րբ է ընդունվել առաջին սահմանադրությունը․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "1265 թ."
+              },
+              {
+                "key": "բ",
+                "text": "1184 թ."
+              },
+              {
+                "key": "գ",
+                "text": "1995 թ."
+              },
+              {
+                "key": "դ",
+                "text": "1922 թ."
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Հայոց պետականությունների պատմության մեջ առաջին սահմանադրությունն ընդունվել է 1922 թ.։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-081": {
+          "questionId": "q1-081",
+          "questionSnapshot": {
+            "id": "q1-081",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade9",
+            "chapterId": "g9-ch1",
+            "lessonId": "g9-l1",
+            "topicTitle": "Պետության հատկանիշներ (ծուղակային)",
+            "pageNumber": 6,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 38",
+            "prompt": "Պետության հատկանիշ չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "պետությունը միայն կառավարմամբ զբաղվող մարդկանց հատուկ խումբ է"
+              },
+              {
+                "key": "բ",
+                "text": "պետությունը օժտված է ինքնիշխանությամբ"
+              },
+              {
+                "key": "գ",
+                "text": "պետությունը հասարակական կյանքը կարգավորում է իրավական հիմունքներով"
+              },
+              {
+                "key": "դ",
+                "text": "պետական իշխանությունը լեգիտիմ է"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Պետությունը չի սահմանափակվում «միայն» կառավարմամբ զբաղվող մարդկանց խմբով. այն հասարակության քաղաքական կազմակերպությունն է՝ որոշակի տարածքով, բնակչությամբ, ինքնիշխանությամբ և իրավական համակարգով։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-074": {
+          "questionId": "q1-074",
+          "questionSnapshot": {
+            "id": "q1-074",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Սահմանադրական դատարան դիմելու շեմը",
+            "pageNumber": 44,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 19",
+            "prompt": "Կառավարության որոշումների՝ Սահմանադրությանը համապատասխանելու հարցով Սահմանադրական դատարան կարող են դիմել․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Ազգային ժողովի պատգամավորների առնվազն մեկ երրորդը"
+              },
+              {
+                "key": "բ",
+                "text": "Ազգային ժողովի պատգամավորների առնվազն երկու հինգերորդը"
+              },
+              {
+                "key": "գ",
+                "text": "Ազգային ժողովի պատգամավորների առնվազն մեկ հինգերորդը"
+              },
+              {
+                "key": "դ",
+                "text": "Ազգային ժողովի պատգամավորների առնվազն մեկ չորրորդը"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "ՀՀ Սահմանադրությամբ Կառավարության որոշումների սահմանադրականությունը վիճարկելու համար ՍԴ կարող է դիմել ԱԺ պատգամավորների առնվազն 1/5-ը (մեկ հինգերորդը)։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-045": {
+          "questionId": "q1-045",
+          "questionSnapshot": {
+            "id": "q1-045",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch5",
+            "lessonId": "g11-l11",
+            "topicTitle": "Միջազգային պայմանագրերի գերակայություն",
+            "pageNumber": 136,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 55",
+            "prompt": "Եթե վավերացված միջազգային պայմանագրում սահմանվում են այլ նորմեր, քան նախատեսված են օրենքներով, ապա․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "կիրառվում են այդ նորմերը"
+              },
+              {
+                "key": "բ",
+                "text": "կիրառվում են օրենքները"
+              },
+              {
+                "key": "գ",
+                "text": "պետությունն է որոշում՝ որը կիրառի"
+              },
+              {
+                "key": "դ",
+                "text": "երկուսն էլ չեն կիրառվում"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Վավերացված միջազգային պայմանագրի նորմերը գերակայում են ներպետական օրենքների նկատմամբ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-090": {
+          "questionId": "q1-090",
+          "questionSnapshot": {
+            "id": "q1-090",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade10",
+            "chapterId": "g10-ch2",
+            "lessonId": "g10-l4",
+            "topicTitle": "Պահպանողականություն և ռեակցիոնիզմ",
+            "pageNumber": 39,
+            "sourceLabel": "Դասագիրք 10 · Թեմա 2.2–2.3 (էջ 39–44)",
+            "prompt": "Պահպանողականության (կոնսերվատիզմի) հիմնարար պատկերացումներից չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "մարդկային բնույթի անկատարության ընդունումը և ամուր իրավակարգի անհրաժեշտությունը"
+              },
+              {
+                "key": "բ",
+                "text": "հասարակության օրգանական ամբողջականության և բնական աստիճանակարգության ճանաչումը"
+              },
+              {
+                "key": "գ",
+                "text": "ավանդույթների և պատմականորեն փորձված ինստիտուտների նկատմամբ պրագմատիկ հարգանքը"
+              },
+              {
+                "key": "դ",
+                "text": "գոյություն ունեցող կարգերի արմատական և հեղափոխական վերացումը «ներքևից»"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Պահպանողականությունը ծնվել է որպես արձագանք Ֆրանսիական հեղափոխությանը. այն մերժում է արմատական հեղափոխական ցնցումները և նախընտրում դանդաղ, աստիճանական «վերևից» փոփոխություններ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-022": {
+          "questionId": "q1-022",
+          "questionSnapshot": {
+            "id": "q1-022",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch3",
+            "lessonId": "g11-l7",
+            "topicTitle": "Պետական կառավարման ձևեր",
+            "pageNumber": 86,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 23",
+            "prompt": "Ո՞րը միապետության տեսակ չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "դուալիստական"
+              },
+              {
+                "key": "բ",
+                "text": "դասային ներկայացուցչական"
+              },
+              {
+                "key": "գ",
+                "text": "խորհրդարանական"
+              },
+              {
+                "key": "դ",
+                "text": "արիստոկրատական"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Արիստոկրատականը Հին աշխարհի հանրապետության տեսակ է, ոչ թե միապետության։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-076": {
+          "questionId": "q1-076",
+          "questionSnapshot": {
+            "id": "q1-076",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Վերաքննիչ բողոք բերելու սուբյեկտներ (ծուղակային)",
+            "pageNumber": 43,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 23",
+            "prompt": "Վերաքննիչ բողոք բերելու իրավունք ունեցող անձանց շրջանակի մեջ չեն մտնում․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "գործին մասնակցող անձինք"
+              },
+              {
+                "key": "բ",
+                "text": "դատախազը՝ օրենքով նախատեսված դեպքերում"
+              },
+              {
+                "key": "գ",
+                "text": "գործի քննությանը չմասնակցած այն անձինք, որոնց իրավունքների և պարտականությունների վերաբերյալ կայացվել է գործն ըստ էության լուծող ակտ"
+              },
+              {
+                "key": "դ",
+                "text": "գործի քննությանը չմասնակցած այն անձինք, որոնց իրավունքների և պարտականությունների վերաբերյալ կայացվել է միջանկյալ դատական ակտ"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Գործի քննությանը չմասնակցած անձինք վերաքննիչ բողոք կարող են բերել միայն իրենց իրավունքներին ու պարտականություններին վերաբերող՝ գործն ըստ էության լուծող ակտի, այլ ոչ թե միջանկյալ ակտի դեմ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-023": {
+          "questionId": "q1-023",
+          "questionSnapshot": {
+            "id": "q1-023",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l3",
+            "topicTitle": "Փաստաբանի լիազորություններ",
+            "pageNumber": 39,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 25",
+            "prompt": "Հետևյալ դատողություններից ո՞րն է սխալ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "փաստաբանն իրականացնում է իրավական խորհրդատվություն"
+              },
+              {
+                "key": "բ",
+                "text": "փաստաբանը կազմում է իրավական փաստաթղթեր"
+              },
+              {
+                "key": "գ",
+                "text": "փաստաբանն իրականացնում է ներկայացուցչություն դատարանում"
+              },
+              {
+                "key": "դ",
+                "text": "փաստաբանը չի մասնակցում նախաքննությանը"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Փաստաբանը որպես պաշտպան լիարժեք մասնակցում է նաև նախաքննությանը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-094": {
+          "questionId": "q1-094",
+          "questionSnapshot": {
+            "id": "q1-094",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch4",
+            "lessonId": "g11-l9",
+            "topicTitle": "Մորիս Դյուվերժեի օրենքը և Ռոբերտ Միխելսի «օլիգարխիայի երկաթե օրենքը»",
+            "pageNumber": 128,
+            "sourceLabel": "Դասագիրք 11 · Թեմա 4.1, 4.4 (էջ 115, 128–129)",
+            "prompt": "Կուսակցական համակարգերի վերաբերյալ Մորիս Դյուվերժեի սոցիոլոգիական օրենքի համաձայն՝ ո՞ր պնդումն է ճիշտ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Համամասնական ընտրակարգը միշտ հանգեցնում է երկկուսակցական համակարգի, իսկ հարաբերական մեծամասնության ընտրակարգը՝ բազմակուսակցականի"
+              },
+              {
+                "key": "բ",
+                "text": "Հարաբերական մեծամասնության (մեկ փուլով մեծամասնական) ընտրակարգը հակված է ձևավորելու երկկուսակցական համակարգ, իսկ համամասնական ընտրակարգը՝ բազմակուսակցական համակարգ"
+              },
+              {
+                "key": "գ",
+                "text": "Ընտրակարգը որևէ ազդեցություն չունի երկրում ձևավորվող կուսակցությունների թվի վրա"
+              },
+              {
+                "key": "դ",
+                "text": "Ցանկացած ժողովրդավարական ընտրակարգ անխուսափելիորեն ձևավորում է միակուսակցական համակարգ"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Ըստ Մորիս Դյուվերժեի օրենքի (էջ 128–129)՝ հարաբերական մեծամասնության մեկփուլ ընտրակարգը նպաստում է երկկուսակցական համակարգի ձևավորմանը, մինչդեռ համամասնական ընտրակարգը՝ բազմակուսակցական համակարգի։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-040": {
+          "questionId": "q1-040",
+          "questionSnapshot": {
+            "id": "q1-040",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Փակ կտակ",
+            "pageNumber": 22,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 50",
+            "prompt": "Փակ կտակի բովանդակությանը տեղյակ է․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "նոտարը"
+              },
+              {
+                "key": "բ",
+                "text": "վկան"
+              },
+              {
+                "key": "գ",
+                "text": "կտակարարը"
+              },
+              {
+                "key": "դ",
+                "text": "վերը նշվածներից ոչ մեկը"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Փակ կտակի բովանդակությանը տեղյակ է միայն կտակարարը. այն կնքված ծրարով է հանձնվում նոտարին։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-001": {
+          "questionId": "q1-001",
+          "questionSnapshot": {
+            "id": "q1-001",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Արդարադատություն և վերաքննիչ բողոք",
+            "pageNumber": 43,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 1",
+            "prompt": "Վերաքննիչ բողոք բերելուց հետո ընդհանուր իրավասության դատարանի ակտերի օրինական ուժի մեջ մտնելը՝",
+            "options": [
+              {
+                "key": "ա",
+                "text": "արգելվում է"
+              },
+              {
+                "key": "բ",
+                "text": "անտեսվում է"
+              },
+              {
+                "key": "գ",
+                "text": "կասեցվում է"
+              },
+              {
+                "key": "դ",
+                "text": "չեղարկվում է"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Վերաքննիչ բողոք բերելու դեպքում առաջին ատյանի դատարանի ակտի օրինական ուժի մեջ մտնելը կասեցվում է մինչև գործի վերանայումը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-027": {
+          "questionId": "q1-027",
+          "questionSnapshot": {
+            "id": "q1-027",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Անչափահասների գործարքներ",
+            "pageNumber": 16,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 32",
+            "prompt": "14–18 տարեկան անչափահասի՝ առանց օրինական ներկայացուցչի համաձայնության կնքած գործարքը, երբ նման համաձայնություն պահանջվում էր․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "վիճահարույց է"
+              },
+              {
+                "key": "բ",
+                "text": "անվավեր է"
+              },
+              {
+                "key": "գ",
+                "text": "առոչինչ է"
+              },
+              {
+                "key": "դ",
+                "text": "վավեր է"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "14–18 տարեկան անչափահասի կնքած նման գործարքը վիճահարույց է և անվավեր կարող է ճանաչվել դատարանի վճռով։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-073": {
+          "questionId": "q1-073",
+          "questionSnapshot": {
+            "id": "q1-073",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Մինչդատական վարույթի դատական վերահսկողություն",
+            "pageNumber": 41,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 17",
+            "prompt": "Քրեական գործերով մինչդատական վարույթի նկատմամբ դատական վերահսկողություն է իրականացնում․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "ընդհանուր իրավասության դատարանը"
+              },
+              {
+                "key": "բ",
+                "text": "վճռաբեկ դատարանը"
+              },
+              {
+                "key": "գ",
+                "text": "սահմանադրական դատարանը"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ պատասխանը բացակայում է"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Քրեական գործերով մինչդատական վարույթի նկատմամբ դատական վերահսկողությունը (խուզարկության, կալանքի թույլտվություն և այլն) իրականացնում է առաջին ատյանի ընդհանուր իրավասության դատարանը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-046": {
+          "questionId": "q1-046",
+          "questionSnapshot": {
+            "id": "q1-046",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade9",
+            "chapterId": "g9-ch6",
+            "lessonId": "g9-l8",
+            "topicTitle": "Մարդու իրավունքների սերունդներ",
+            "pageNumber": 107,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 56",
+            "prompt": "Մարդու առաջին սերնդի իրավունքներն են․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "հասարակական, տնտեսական և մշակութայինը"
+              },
+              {
+                "key": "բ",
+                "text": "քաղաքացիականը և քաղաքականը"
+              },
+              {
+                "key": "գ",
+                "text": "համերաշխությանը"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ պատասխանը բացակայում է"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Առաջին սերնդի իրավունքները քաղաքացիական և քաղաքական իրավունքներն են։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-021": {
+          "questionId": "q1-021",
+          "questionSnapshot": {
+            "id": "q1-021",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch3",
+            "lessonId": "g11-l7",
+            "topicTitle": "Քաղաքական գիտակցության տեսակներ",
+            "pageNumber": 78,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 22",
+            "prompt": "Ըստ անհատների ակտիվության աստիճանի՝ քաղաքական գիտակցության և վարքագծի տեսակ է․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "սոցիալապես ակտիվ քաղաքական գիտակցությունը և վարքագիծը"
+              },
+              {
+                "key": "բ",
+                "text": "հարմարվողական քաղաքական գիտակցությունը և վարքագիծը"
+              },
+              {
+                "key": "գ",
+                "text": "օտարված քաղաքական գիտակցությունը և վարքագիծը"
+              },
+              {
+                "key": "դ",
+                "text": "բոլոր պատասխանները ճիշտ են"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Ըստ ակտիվության աստիճանի առանձնացվում են սոցիալապես ակտիվ, հարմարվողական և օտարված տեսակները։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-031": {
+          "questionId": "q1-031",
+          "questionSnapshot": {
+            "id": "q1-031",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch6",
+            "lessonId": "g11-l15",
+            "topicTitle": "Արցախի ինքնորոշման իրավունք",
+            "pageNumber": 188,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 36",
+            "prompt": "ԼՂՀ-ում ե՞րբ է ԽՍՀՄ-ի կազմից դուրս գալու և պետական անկախություն հռչակելու հարցով անցկացվել հանրաքվե․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "1991 թ. սեպտեմբերի 21"
+              },
+              {
+                "key": "բ",
+                "text": "1991 թ. դեկտեմբերի 10"
+              },
+              {
+                "key": "գ",
+                "text": "1988 թ. փետրվարի 20"
+              },
+              {
+                "key": "դ",
+                "text": "1989 թ. դեկտեմբերի 1"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "ԼՂՀ անկախության հանրաքվեն անցկացվել է 1991 թ. դեկտեմբերի 10-ին։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-039": {
+          "questionId": "q1-039",
+          "questionSnapshot": {
+            "id": "q1-039",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Ժառանգական իրավունք և կտակ",
+            "pageNumber": 21,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 49",
+            "prompt": "Կտակը․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "գույքի տնօրինման վերաբերյալ երկու անձանց կամքի արտահայտություն է"
+              },
+              {
+                "key": "բ",
+                "text": "իրավաբանական անձի գույքի տնօրինման կամքի արտահայտություն է"
+              },
+              {
+                "key": "գ",
+                "text": "մեկ գործունակ անձի՝ իրեն պատկանող գույքի տնօրինման վերաբերյալ կամքի արտահայտություն է"
+              },
+              {
+                "key": "դ",
+                "text": "ներկայացուցչի միջոցով կատարվող գործարքի տեսակ է"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Կտակը մեկ գործունակ ֆիզիկական անձի միակողմանի, անձնական գործարք է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-078": {
+          "questionId": "q1-078",
+          "questionSnapshot": {
+            "id": "q1-078",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l3",
+            "topicTitle": "Նոտարիատի իրավական կարգավիճակը",
+            "pageNumber": 40,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 26",
+            "prompt": "Իրավաբանական փաստեր հաստատող մարմին է․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "նոտարիատը"
+              },
+              {
+                "key": "բ",
+                "text": "փաստաբանական պալատը"
+              },
+              {
+                "key": "գ",
+                "text": "նոտարիատը և փաստաբանական պալատը"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ պատասխանը բացակայում է"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Իրավաբանական փաստերի հաստատումը և գործարքների վավերացումը իրականացնում է նոտարիատը, մինչդեռ փաստաբանական պալատը անկախ մասնագիտական միավորում է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-033": {
+          "questionId": "q1-033",
+          "questionSnapshot": {
+            "id": "q1-033",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Իրավական պատասխանատվության հետևանքներ",
+            "pageNumber": 29,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 39",
+            "prompt": "Աշխատանքից ազատումը՝",
+            "options": [
+              {
+                "key": "ա",
+                "text": "անձնական (ֆիզիկական) պատասխանատվության անբարենպաստ հետևանք է"
+              },
+              {
+                "key": "բ",
+                "text": "կազմակերպական պատասխանատվության անբարենպաստ հետևանք է"
+              },
+              {
+                "key": "գ",
+                "text": "քաղաքական պատասխանատվության անբարենպաստ հետևանք է"
+              },
+              {
+                "key": "դ",
+                "text": "գույքային պատասխանատվության անբարենպաստ հետևանք է"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Աշխատանքից ազատումը կազմակերպական բնույթի պատասխանատվության հետևանք է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-038": {
+          "questionId": "q1-038",
+          "questionSnapshot": {
+            "id": "q1-038",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l3",
+            "topicTitle": "Քրեական դատավարության մասնակիցներ",
+            "pageNumber": 38,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 48",
+            "prompt": "Մեղադրանք ներկայացնելու գործառույթ իրականացնող չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "տուժողը"
+              },
+              {
+                "key": "բ",
+                "text": "փորձագետը"
+              },
+              {
+                "key": "գ",
+                "text": "դատարանը"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ են բ և գ պատասխանները"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Դատարանն իրականացնում է արդարադատություն, իսկ փորձագետը՝ մասնագիտական եզրակացություն, ուստի նրանք մեղադրանքի կողմ չեն։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-049": {
+          "questionId": "q1-049",
+          "questionSnapshot": {
+            "id": "q1-049",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l1",
+            "topicTitle": "Ենթաօրենսդրական ակտեր",
+            "pageNumber": 8,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 60",
+            "prompt": "Ինչպե՞ս է կոչվում ՀՀ նախագահի ընդունած ենթաօրենսդրական ակտը․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "հրահանգ"
+              },
+              {
+                "key": "բ",
+                "text": "հրամանագիր"
+              },
+              {
+                "key": "գ",
+                "text": "որոշում"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ պատասխանը բացակայում է"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "ՀՀ նախագահն ընդունում է հրամանագրեր և կարգադրություններ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-075": {
+          "questionId": "q1-075",
+          "questionSnapshot": {
+            "id": "q1-075",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Իրավական պատասխանատվության սկզբունքներ",
+            "pageNumber": 29,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 20",
+            "prompt": "Իրավական պատասխանատվության սկզբունքներից չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "օրինականության սկզբունքը"
+              },
+              {
+                "key": "բ",
+                "text": "անխուսափելիության սկզբունքը"
+              },
+              {
+                "key": "գ",
+                "text": "անշահարկելիության սկզբունքը"
+              },
+              {
+                "key": "դ",
+                "text": "անկողմնակալության սկզբունքը"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Օրինականությունը, անխուսափելիությունը և անկողմնակալությունը իրավական պատասխանատվության հիմնարար սկզբունքներ են, իսկ «անշահարկելիության սկզբունք» հասկացություն գոյություն չունի։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-011": {
+          "questionId": "q1-011",
+          "questionSnapshot": {
+            "id": "q1-011",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l3",
+            "topicTitle": "Դատախազության լիազորություններ",
+            "pageNumber": 36,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 11",
+            "prompt": "Անձին, ով կասկածվում է հանցանք կատարելու մեջ, մեղադրանք առաջադրելու իրավունք ունի՝",
+            "options": [
+              {
+                "key": "ա",
+                "text": "դատավորը"
+              },
+              {
+                "key": "բ",
+                "text": "դատախազը"
+              },
+              {
+                "key": "գ",
+                "text": "քննիչը"
+              },
+              {
+                "key": "դ",
+                "text": "հետաքննիչը"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Մեղադրանք առաջադրելու և քրեական հետապնդում իրականացնելու բացառիկ իրավասությունը դատախազինն է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-070": {
+          "questionId": "q1-070",
+          "questionSnapshot": {
+            "id": "q1-070",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade10",
+            "chapterId": "g10-ch2",
+            "lessonId": "g10-l5",
+            "topicTitle": "Արմատականություն (ռադիկալիզմ) և ծայրահեղականություն (էքստրեմիզմ)",
+            "pageNumber": 45,
+            "sourceLabel": "Դասագիրք 10 · Թեմա 2.3 (էջ 44–46)",
+            "prompt": "Ինչո՞վ են սկզբունքորեն տարբերվում արմատականությունը (ռադիկալիզմ) և ծայրահեղականությունը (էքստրեմիզմ)․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Արմատականությունը վերաբերում է միայն տնտեսական, իսկ ծայրահեղականությունը՝ միայն կրոնական հարցերին"
+              },
+              {
+                "key": "բ",
+                "text": "Արմատականությունը բնութագրում է արմատական փոփոխություններ պահանջող հայացքները, մինչդեռ ծայրահեղականությունը՝ նպատակին հասնելու բռնի և մոլեռանդ մեթոդները"
+              },
+              {
+                "key": "գ",
+                "text": "Արմատականությունը միշտ ենթադրում է ահաբեկչություն, մինչդեռ ծայրահեղականությունը՝ բացառապես խորհրդարանական պայքար"
+              },
+              {
+                "key": "դ",
+                "text": "Այս երկու հասկացությունները քաղաքագիտության մեջ լիովին հոմանիշ են"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Արմատականությունը (ռադիկալիզմը) բնութագրում է հայացքների խորքային և արմատական բնույթը, իսկ ծայրահեղականությունը (էքստրեմիզմը)՝ այդ գաղափարներն իրագործելու ծայրահեղ, բռնի կամ մոլեռանդ մեթոդները։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-093": {
+          "questionId": "q1-093",
+          "questionSnapshot": {
+            "id": "q1-093",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch3",
+            "lessonId": "g11-l7",
+            "topicTitle": "Աբսենտեիզմ և ընտրությունների բոյկոտ",
+            "pageNumber": 90,
+            "sourceLabel": "Դասագիրք 11 · Թեմա 3.2 (էջ 90–91)",
+            "prompt": "Ինչո՞վ է ընտրությունների բոյկոտը սկզբունքորեն տարբերվում աբսենտեիզմից․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Աբսենտեիզմը քաղաքական կազմակերպված բողոք է, իսկ բոյկոտը՝ պասիվ անտարբերություն"
+              },
+              {
+                "key": "բ",
+                "text": "Աբսենտեիզմը քվեարկությունից պասիվ խուսափումն ու քաղաքական անտարբերությունն է, մինչդեռ բոյկոտը՝ ակտիվ, կազմակերպված քաղաքական բողոքի ձև"
+              },
+              {
+                "key": "գ",
+                "text": "Բոյկոտը կիրառվում է միայն պարտադիր քվեարկություն ունեցող երկրներում, իսկ աբսենտեիզմը՝ միայն հանրաքվեներում"
+              },
+              {
+                "key": "դ",
+                "text": "Ճիշտ պատասխանը բացակայում է"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Աբսենտեիզմը քաղաքացիների պասիվ անտարբերությունն ու մասնակցությունից խուսափումն է, մինչդեռ բոյկոտը՝ ակտիվ, կազմակերպված քաղաքական բողոք (հաճախ՝ ընտրությունների լեգիտիմությունը կամ մասնակցության շեմը վիճարկելու նպատակով)։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-044": {
+          "questionId": "q1-044",
+          "questionSnapshot": {
+            "id": "q1-044",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Ծնողական իրավունքներից զրկում",
+            "pageNumber": 24,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 54",
+            "prompt": "Ծնողները կամ նրանցից մեկը կարող են զրկվել ծնողական իրավունքներից, եթե․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "հարգելի պատճառով երեխային չեն կարող վերցնել ծննդատնից"
+              },
+              {
+                "key": "բ",
+                "text": "մեկ տարի անընդմեջ բացակայում են երկրից"
+              },
+              {
+                "key": "գ",
+                "text": "տառապում են քրոնիկ թմրամոլությամբ"
+              },
+              {
+                "key": "դ",
+                "text": "տառապում են քրոնիկ հիվանդությամբ"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Քրոնիկ թմրամոլությամբ կամ ալկոհոլիզմով տառապելը ծնողական իրավունքներից զրկելու օրինական հիմք է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-066": {
+          "questionId": "q1-066",
+          "questionSnapshot": {
+            "id": "q1-066",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade10",
+            "chapterId": "g10-ch1",
+            "lessonId": "g10-l1",
+            "topicTitle": "Մարդու բնույթը և հասարակությունը (Պլատոն, Արիստոտել, Հոբս)",
+            "pageNumber": 9,
+            "sourceLabel": "Դասագիրք 10 · Թեմա 1.1 (էջ 8–9)",
+            "prompt": "Անհատի և հասարակության վերաբերյալ փիլիսոփայական դատողություններից ո՞րն է սխալ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Արիստոտելը մարդուն բնորոշում էր որպես ի բնե հասարակական-քաղաքական էակ՝ ընդունելով մասնավոր սեփականության բնածին բնազդը"
+              },
+              {
+                "key": "բ",
+                "text": "Պլատոնը գերակա էր համարում ընդհանուր բարիքը և մասնավոր սեփականությունը դիտում չարիքների աղբյուր"
+              },
+              {
+                "key": "գ",
+                "text": "Թոմաս Հոբսը պնդում էր, որ մարդն ի բնե հասարակական էակ է և առանց ընդհանուր իշխանության էլ պահպանում է խաղաղ համակեցություն"
+              },
+              {
+                "key": "դ",
+                "text": "Ըստ Հոբսի՝ բնական վիճակից դեպի քաղաքացիական հասարակություն անցումը պայմանավորված է ինքնապահպանման ձգտմամբ"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Ի տարբերություն Արիստոտելի՝ Թոմաս Հոբսը պնդում էր, որ մարդն ի բնե հասարակական էակ ՉԷ, և բնական վիճակում բոլորը բոլորի դեմ պայքարում են, ուստի ինքնապահպանման համար ստեղծում են ընդհանուր իշխանություն։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-037": {
+          "questionId": "q1-037",
+          "questionSnapshot": {
+            "id": "q1-037",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Վճռաբեկ բողոքի հիմքեր",
+            "pageNumber": 43,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 46",
+            "prompt": "Վճռաբեկ բողոք բերելու հիմք չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "գործին մասնակցած անձանց նյութական իրավունքների խախտումը"
+              },
+              {
+                "key": "բ",
+                "text": "գործին մասնակցած անձանց դատավարական իրավունքների խախտումը"
+              },
+              {
+                "key": "գ",
+                "text": "նոր երևան եկած կամ նոր հանգամանքները"
+              },
+              {
+                "key": "դ",
+                "text": "լրացուցիչ նյութերի ներկայացման միջնորդությունը"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Լրացուցիչ նյութերի ներկայացման միջնորդությունը վճռաբեկ բողոք բերելու հիմք չէ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-051": {
+          "questionId": "q1-051",
+          "questionSnapshot": {
+            "id": "q1-051",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade9",
+            "chapterId": "g9-ch1",
+            "lessonId": "g9-l1",
+            "topicTitle": "Սահմանադրության բնույթը",
+            "pageNumber": 4,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 3",
+            "prompt": "Սահմանադրությունը որպես հիմնական օրենք ունի․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "հիմնադիր և հիմնարար բնույթ"
+              },
+              {
+                "key": "բ",
+                "text": "կանխող և դաստիարակող բնույթ"
+              },
+              {
+                "key": "գ",
+                "text": "զրկող և պատժող բնույթ"
+              },
+              {
+                "key": "դ",
+                "text": "վերականգնող և հատուցող բնույթ"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Սահմանադրությունը որպես պետության հիմնական օրենք ունի հիմնադիր և հիմնարար բնույթ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-063": {
+          "questionId": "q1-063",
+          "questionSnapshot": {
+            "id": "q1-063",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch6",
+            "lessonId": "g11-l15",
+            "topicTitle": "ԼՂԻՄ կազմավորում",
+            "pageNumber": 188,
+            "sourceLabel": "UFAR 2026-2027 Փորձնական · Հարց 26",
+            "prompt": "Ե՞րբ է ստեղծվել Լեռնային Ղարաբաղի ինքնավար մարզը (ԼՂԻՄ)․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "1921 թ."
+              },
+              {
+                "key": "բ",
+                "text": "1922 թ."
+              },
+              {
+                "key": "գ",
+                "text": "1923 թ."
+              },
+              {
+                "key": "դ",
+                "text": "1924 թ."
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "ԼՂԻՄ-ը ստեղծվել է 1923 թ., որտեղ հայերը կազմում էին բնակչության 94,4%-ը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-065": {
+          "questionId": "q1-065",
+          "questionSnapshot": {
+            "id": "q1-065",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade9",
+            "chapterId": "g9-ch4",
+            "lessonId": "g9-l6",
+            "topicTitle": "Քաղաքացիական հասարակության հայեցակարգ",
+            "pageNumber": 78,
+            "sourceLabel": "UFAR 2026-2027 Փորձնական · Հարց 56",
+            "prompt": "Քաղաքացիական հասարակության հայեցակարգը կապվում է․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Գ. Հեգելի անվան հետ"
+              },
+              {
+                "key": "բ",
+                "text": "Ի. Կանտի անվան հետ"
+              },
+              {
+                "key": "գ",
+                "text": "Կ. Մարքսի անվան հետ"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ են ա և բ պատասխանները"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Քաղաքացիական հասարակության տեսական հայեցակարգը կապվում է Գ. Հեգելի և Ի. Կանտի անունների հետ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-077": {
+          "questionId": "q1-077",
+          "questionSnapshot": {
+            "id": "q1-077",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Կամքի թերություններով գործարքներ",
+            "pageNumber": 16,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 25",
+            "prompt": "Կամքի թերություններով (խաբեություն, բռնություն, մոլորություն) գործարքներն օրենքը համարում է․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "առոչինչ"
+              },
+              {
+                "key": "բ",
+                "text": "վիճահարույց"
+              },
+              {
+                "key": "գ",
+                "text": "անվավեր"
+              },
+              {
+                "key": "դ",
+                "text": "վավերական"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Կամքի թերություններով (արատով) գործարքները վիճահարույց են՝ դրանք կարող են անվավեր ճանաչվել միայն դատարանի վճռով, ի տարբերություն առոչինչ գործարքների։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-050": {
+          "questionId": "q1-050",
+          "questionSnapshot": {
+            "id": "q1-050",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l1",
+            "topicTitle": "Իշխանության ճյուղեր և ենթաօրենսդրական ակտեր",
+            "pageNumber": 8,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 2",
+            "prompt": "Իշխանության ո՞ր ճյուղն է ընդունում և իրականացնում ենթաօրենսդրական ակտեր․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "գործադիր իշխանությունը"
+              },
+              {
+                "key": "բ",
+                "text": "օրենսդիր իշխանությունը"
+              },
+              {
+                "key": "գ",
+                "text": "դատական իշխանությունը"
+              },
+              {
+                "key": "դ",
+                "text": "ճիշտ են բոլոր պատասխանները"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Ենթաօրենսդրական ակտեր ընդունում և իրականացնում է գործադիր իշխանությունը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-091": {
+          "questionId": "q1-091",
+          "questionSnapshot": {
+            "id": "q1-091",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade10",
+            "chapterId": "g10-ch2",
+            "lessonId": "g10-l5",
+            "topicTitle": "Կանաչ քաղաքականության հիմնասյուները",
+            "pageNumber": 48,
+            "sourceLabel": "Դասագիրք 10 · Թեմա 2.3 (էջ 48–49)",
+            "prompt": "Նշվածներից ո՞րը կանաչ քաղաքականության 4 հիմնասյուներից չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "շրջակա միջավայրի պահպանությունը և էկոկենտրոն մոտեցումը"
+              },
+              {
+                "key": "բ",
+                "text": "ոչ բռնությունը"
+              },
+              {
+                "key": "գ",
+                "text": "սոցիալական արդարությունը և մասնակցային ժողովրդավարությունը"
+              },
+              {
+                "key": "դ",
+                "text": "անսահմանափակ արդյունաբերական աճի մարդակենտրոն (անթրոպոցենտրիկ) գերակայությունը բնության նկատմամբ"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Կանաչ քաղաքականությունը հենվում է էկոկենտրոն (ոչ թե մարդակենտրոն-անթրոպոցենտրիկ) մոտեցման և 4 սյուների վրա՝ շրջակա միջավայրի պահպանություն, ոչ բռնություն, սոցիալական արդարություն և մասնակցային ժողովրդավարություն։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-025": {
+          "questionId": "q1-025",
+          "questionSnapshot": {
+            "id": "q1-025",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade9",
+            "chapterId": "g9-ch1",
+            "lessonId": "g9-l2",
+            "topicTitle": "Ընտրողների ցուցակների ճշգրտում",
+            "pageNumber": 20,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 29",
+            "prompt": "Ընտրողների ցուցակների ճշգրտման վերաբերյալ դատական ակտն օրինական ուժի մեջ է մտնում․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "15-օրյա ժամկետում"
+              },
+              {
+                "key": "բ",
+                "text": "հրապարակման պահից"
+              },
+              {
+                "key": "գ",
+                "text": "հրապարակման պահից մեկ ամիս հետո"
+              },
+              {
+                "key": "դ",
+                "text": "բողոքարկման ժամկետի ավարտից հետո"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Ընտրողների ցուցակների ճշգրտման վերաբերյալ դատական ակտն օրինական ուժի մեջ է մտնում հրապարակման պահից։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-054": {
+          "questionId": "q1-054",
+          "questionSnapshot": {
+            "id": "q1-054",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade10",
+            "chapterId": "g10-ch2",
+            "lessonId": "g10-l4",
+            "topicTitle": "Ժողովրդավարական սոցիալիզմ",
+            "pageNumber": 40,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 29",
+            "prompt": "Ու՞մ կողմից մշակվեց ժողովրդավարական սոցիալիզմի գաղափարը․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Էդուարդ Բեռնշտայնի"
+              },
+              {
+                "key": "բ",
+                "text": "Կարլ Մարքսի"
+              },
+              {
+                "key": "գ",
+                "text": "Իմանուել Կանտի"
+              },
+              {
+                "key": "դ",
+                "text": "Ջոն Քեյնսի"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Ժողովրդավարական սոցիալիզմի հայեցակարգը մշակել է Էդուարդ Բեռնշտայնը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-042": {
+          "questionId": "q1-042",
+          "questionSnapshot": {
+            "id": "q1-042",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Ըստ կտակի ժառանգներ",
+            "pageNumber": 21,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 52",
+            "prompt": "Ըստ կտակի ժառանգներ կարող են լինել․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Հայաստանի Հանրապետությունը"
+              },
+              {
+                "key": "բ",
+                "text": "իրավաբանական անձինք"
+              },
+              {
+                "key": "գ",
+                "text": "ֆիզիկական անձինք"
+              },
+              {
+                "key": "դ",
+                "text": "բոլոր պատասխանները ճիշտ են"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Ըստ կտակի ժառանգ կարող են լինել ֆիզիկական ու իրավաբանական անձինք, ինչպես նաև պետությունը (ՀՀ-ն)։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-048": {
+          "questionId": "q1-048",
+          "questionSnapshot": {
+            "id": "q1-048",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch6",
+            "lessonId": "g11-l15",
+            "topicTitle": "ՀՀ արտաքին քաղաքականության կառավարում",
+            "pageNumber": 185,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 59",
+            "prompt": "ՀՀ-ում արտաքին քաղաքականության կառավարման համակարգի մարմինների ընդհանուր ղեկավարումն իրականացնում է․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Ազգային ժողովը"
+              },
+              {
+                "key": "բ",
+                "text": "ՀՀ նախագահը"
+              },
+              {
+                "key": "գ",
+                "text": "Կառավարությունը"
+              },
+              {
+                "key": "դ",
+                "text": "Արտաքին գործերի նախարարությունը"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "ՀՀ արտաքին քաղաքականության ընդհանուր ղեկավարումն իրականացնում է Կառավարությունը, իսկ անմիջական կառավարումը՝ ԱԳՆ-ն։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-062": {
+          "questionId": "q1-062",
+          "questionSnapshot": {
+            "id": "q1-062",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch6",
+            "lessonId": "g11-l14",
+            "topicTitle": "Պոսիբիլիզմի հայեցակարգ",
+            "pageNumber": 175,
+            "sourceLabel": "UFAR 2026-2027 Փորձնական · Հարց 25",
+            "prompt": "Ո՞վ է պոսիբիլիզմի հայեցակարգի հեղինակը․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Պոլ Վիդալ Բլաշը"
+              },
+              {
+                "key": "բ",
+                "text": "Յոհան Չելենը"
+              },
+              {
+                "key": "գ",
+                "text": "Ալֆրեդ Մեխենը"
+              },
+              {
+                "key": "դ",
+                "text": "Հելֆորդ Մաքինդերը"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Պոսիբիլիզմի հայեցակարգի հեղինակը ֆրանսիացի գիտնական Պոլ Վիդալ դը լա Բլաշն է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-059": {
+          "questionId": "q1-059",
+          "questionSnapshot": {
+            "id": "q1-059",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Դատական համակարգի աստիճանակարգություն",
+            "pageNumber": 41,
+            "sourceLabel": "UFAR 2026-2027 Փորձնական · Հարց 3",
+            "prompt": "Ինչպիսի՞ն է դատական համակարգի աստիճանակարգությունը Հայաստանում․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "վճռաբեկ – վերաքննիչ – առաջին ատյանի դատարան"
+              },
+              {
+                "key": "բ",
+                "text": "առաջին ատյանի – վերաքննիչ – վճռաբեկ դատարան"
+              },
+              {
+                "key": "գ",
+                "text": "վերաքննիչ – վճռաբեկ – առաջին ատյանի դատարան"
+              },
+              {
+                "key": "դ",
+                "text": "սահմանադրական – վճռաբեկ – առաջին ատյանի դատարան"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Դատական ատյանների հերթականությունն է՝ առաջին ատյանի → վերաքննիչ → վճռաբեկ դատարան։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-017": {
+          "questionId": "q1-017",
+          "questionSnapshot": {
+            "id": "q1-017",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Գրավոր գործարքի ձևերը",
+            "pageNumber": 15,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 18",
+            "prompt": "Նշվածներից ո՞րը գրավոր գործարքի ձև չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "հասարակ գրավոր գործարք"
+              },
+              {
+                "key": "բ",
+                "text": "պետական գրանցման ենթակա գործարք"
+              },
+              {
+                "key": "գ",
+                "text": "նոտարի կողմից վավերացրած գործարք"
+              },
+              {
+                "key": "դ",
+                "text": "փոխանակման գործարք"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Փոխանակման գործարքը գործարքի բովանդակային տեսակ է, ոչ թե գրավոր գործարքի ձև։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-079": {
+          "questionId": "q1-079",
+          "questionSnapshot": {
+            "id": "q1-079",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Աշխատանքային պայմանագրի անհրաժեշտ պայմաններ",
+            "pageNumber": 33,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 32",
+            "prompt": "Աշխատանքային պայմանագրի կնքման անհրաժեշտ պայման չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "աշխատանքային պայմանագրի գործողության ժամկետը"
+              },
+              {
+                "key": "բ",
+                "text": "աշխատանքը սկսելու տարին, ամիսը, ամսաթիվը"
+              },
+              {
+                "key": "գ",
+                "text": "պաշտոնի անվանումը և աշխատանքային գործառույթները"
+              },
+              {
+                "key": "դ",
+                "text": "աշխատողին սահմանված կարգով տրվող լրացուցիչ արձակուրդները"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Լրացուցիչ արձակուրդները սահմանվում են օրենքով կամ կոլեկտիվ պայմանագրով հատուկ կատեգորիաների համար և աշխատանքային պայմանագրի պարտադիր ընդհանուր պայման չեն։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-030": {
+          "questionId": "q1-030",
+          "questionSnapshot": {
+            "id": "q1-030",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch5",
+            "lessonId": "g11-l12",
+            "topicTitle": "Միջազգային մարդասիրական իրավունք",
+            "pageNumber": 154,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 35",
+            "prompt": "Ու՞մ է պատկանում միտքը, որ պետությունները պետք է ընդունեն «անխախտելի միջազգային սկզբունքներ»՝ ռազմական հոսպիտալների և բուժանձնակազմի իրավական պաշտպանության համար․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Ժան-Ժակ Ռուսո"
+              },
+              {
+                "key": "բ",
+                "text": "Անրի Դյունան"
+              },
+              {
+                "key": "գ",
+                "text": "Կարլ ֆոն Կլաուզևից"
+              },
+              {
+                "key": "դ",
+                "text": "Թոմաս Հոբս"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Այս գաղափարի հեղինակը Կարմիր խաչի հիմնադիր Անրի Դյունանն է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-014": {
+          "questionId": "q1-014",
+          "questionSnapshot": {
+            "id": "q1-014",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l3",
+            "topicTitle": "Ոստիկանության լիազորություններ",
+            "pageNumber": 37,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 14",
+            "prompt": "Ի՞նչ կարող է ներկայացնել ոստիկանությունը հանրային մարմիններին և կազմակերպություններին․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "միջնորդագրեր և առաջարկություններ"
+              },
+              {
+                "key": "բ",
+                "text": "միջնորդագրեր և հրամանագրեր"
+              },
+              {
+                "key": "գ",
+                "text": "առաջարկություններ և հրամանագրեր"
+              },
+              {
+                "key": "դ",
+                "text": "առաջարկություններ և բողոքներ"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Ոստիկանությունը իրավախախտումների պատճառները վերացնելու նպատակով ներկայացնում է միջնորդագրեր և առաջարկություններ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-085": {
+          "questionId": "q1-085",
+          "questionSnapshot": {
+            "id": "q1-085",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l3",
+            "topicTitle": "Պետության հատուկ ծառայություններ",
+            "pageNumber": 35,
+            "sourceLabel": "UFAR 2021-2022 · Հարց 57",
+            "prompt": "Պետության հատուկ ծառայություններից չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "ազգային անվտանգության ծառայությունը"
+              },
+              {
+                "key": "բ",
+                "text": "հարկային ծառայությունը"
+              },
+              {
+                "key": "գ",
+                "text": "մաքսային ծառայությունը"
+              },
+              {
+                "key": "դ",
+                "text": "դատական ծառայությունը"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Ազգային անվտանգության, հարկային և մաքսային ծառայությունները գործադիր իշխանության հատուկ ծառայություններ են, մինչդեռ դատական համակարգը իշխանության առանձին անկախ ճյուղ է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q1-088": {
+          "questionId": "q1-088",
+          "questionSnapshot": {
+            "id": "q1-088",
+            "type": "mcq",
+            "section": 1,
+            "points": 1,
+            "difficulty": "basic",
+            "textbookId": "grade10",
+            "chapterId": "g10-ch2",
+            "lessonId": "g10-l3",
+            "topicTitle": "Գաղափարապետություն (իդեոկրատիա) և գաղափարական բազմակարծություն",
+            "pageNumber": 30,
+            "sourceLabel": "Դասագիրք 10 · Թեմա 2.1 (էջ 22, 30)",
+            "prompt": "Գաղափարապետության (իդեոկրատիա) և գաղափարական բազմակարծության վերաբերյալ ո՞ր պնդումն է ճիշտ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Գաղափարապետությունում գործում է գաղափարախոսությունների ազատ մրցակցություն"
+              },
+              {
+                "key": "բ",
+                "text": "ՀՀ Սահմանադրության 8-րդ հոդվածով ճանաչվում է գաղափարական բազմակարծությունը, և ոչ մի գաղափարախոսություն չի կարող հռչակվել պետական կամ պարտադիր"
+              },
+              {
+                "key": "գ",
+                "text": "Գաղափարապետությունը բնորոշ է բացառապես ժողովրդավարական խորհրդարանական հանրապետություններին"
+              },
+              {
+                "key": "դ",
+                "text": "Գաղափարական բազմակարծությունը բացառում է քաղաքական կուսակցությունների գոյությունը"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Ի տարբերություն գաղափարապետության (որտեղ մեկ գաղափարախոսություն պարտադիր է ողջ հասարակության համար)՝ ՀՀ Սահմանադրության 8-րդ հոդվածը երաշխավորում է գաղափարական բազմակարծություն և արգելում պարտադիր պետական գաղափարախոսությունը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-010": {
+          "questionId": "q2-010",
+          "questionSnapshot": {
+            "id": "q2-010",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Ժառանգության պարտադիր բաժին",
+            "pageNumber": 22,
+            "sourceLabel": "UFAR 2026-2027 Փորձնական · Հարց 62 (2 միավոր)",
+            "prompt": "Եթե կտակարարը ժառանգությունից զրկել է պարտադիր բաժնի իրավունք ունեցող անձին, ապա՝",
+            "options": [
+              {
+                "key": "ա",
+                "text": "կտակը համապատասխան մասով անվավեր է"
+              },
+              {
+                "key": "բ",
+                "text": "կտակը համապատասխան մասով վիճահարույց է"
+              },
+              {
+                "key": "գ",
+                "text": "կտակը համապատասխան մասով առոչինչ է"
+              },
+              {
+                "key": "դ",
+                "text": "կտակն ամբողջությամբ իրավական ուժ չունի"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Պարտադիր բաժնի իրավունք ունեցող անձանց (անչափահաս կամ անաշխատունակ ժառանգներ) ժառանգությունից զրկող կտակը այդ համապատասխան մասով առոչինչ է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-014": {
+          "questionId": "q2-014",
+          "questionSnapshot": {
+            "id": "q2-014",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch5",
+            "lessonId": "g11-l11",
+            "topicTitle": "Ռեպրեսալիա և էմբարգո",
+            "pageNumber": 145,
+            "sourceLabel": "UFAR 2026-2027 Փորձնական · Հարց 70 (2 միավոր)",
+            "prompt": "Ստորև նշված օրինակը միջազգային իրավական պատասխանատվության ո՞ր ձևին է պատկանում․ «Իրավախախտ պետությունից ապրանքների ներկրման արգելք (էմբարգո)»․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "ռեպարացիա"
+              },
+              {
+                "key": "բ",
+                "text": "սուբստիտուցիա"
+              },
+              {
+                "key": "գ",
+                "text": "ռեպրեսալիա"
+              },
+              {
+                "key": "դ",
+                "text": "ռեստորացիա"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Իրավախախտ պետության նկատմամբ էմբարգո սահմանելը ռեպրեսալիա է՝ իրավախախտմանը ի պատասխան կիրառվող հարկադրական միջոց։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-022": {
+          "questionId": "q2-022",
+          "questionSnapshot": {
+            "id": "q2-022",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l4",
+            "topicTitle": "Ցուցմունք տալուց ազատված մերձավոր ազգականների ճշգրիտ ցանկը",
+            "pageNumber": 44,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 70 (2 միավոր)",
+            "prompt": "Ցուցմունք տալու պարտականությունից ազատ լինելու իրավունք ունեն․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "ծնողները, զավակները, որդեգրողները, որդեգրվածները, հարազատ և ոչ հարազատ եղբայրները և քույրերը, պապը, տատը, թոռները, ամուսնու ծնողները, զավակի ամուսինը"
+              },
+              {
+                "key": "բ",
+                "text": "ծնողներից մեկը, զավակները, որդեգրողները, որդեգրվածները, հարազատ և ոչ հարազատ եղբայրները և քույրերը, պապը, տատը, թոռները, ամուսնու ծնողները, զավակի ամուսինը, հորեղբայրները, հորաքույրերը"
+              },
+              {
+                "key": "գ",
+                "text": "ծնողները, զավակները, որդեգրողները, որդեգրվածները, հարազատ եղբայրները և քույրերը, պապը, տատը, թոռները, ամուսնու ծնողները, զավակի ամուսինը"
+              },
+              {
+                "key": "դ",
+                "text": "զավակները, որդեգրողները, որդեգրվածները, հարազատ և ոչ հարազատ եղբայրները և քույրերը, պապը, տատը, թոռները, ամուսնու ծնողները, զավակի ամուսինը"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Ճշգրիտ օրենսդրական ցանկն է «ա»-ն. «բ»-ում ավելացված են հորեղբայրներն ու հորաքույրերը, «գ»-ում բաց են թողնված ոչ հարազատ եղբայրներն ու քույրերը, իսկ «դ»-ում՝ ծնողները։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-006": {
+          "questionId": "q2-006",
+          "questionSnapshot": {
+            "id": "q2-006",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Գործարքների նոտարական վավերացում",
+            "pageNumber": 15,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 66 (2 միավոր)",
+            "prompt": "Կողմերի միջև գրավոր ձևով գործարք կնքելու համաձայնության դեպքում, եթե կողմերից մեկը գործարքի նոտարական վավերացում է պահանջում, ապա նոտարական վավերացումը՝",
+            "options": [
+              {
+                "key": "ա",
+                "text": "պարտադիր է, քանի որ օրենքը պահանջում է բոլոր գրավոր գործարքների նոտարական վավերացումը"
+              },
+              {
+                "key": "բ",
+                "text": "պարտադիր է, քանի որ այդպես է պահանջում կողմերից մեկը"
+              },
+              {
+                "key": "գ",
+                "text": "պարտադիր չէ"
+              },
+              {
+                "key": "դ",
+                "text": "սխալ են բոլոր պատասխանները"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Գործարքի նոտարական վավերացումը պարտադիր է ոչ միայն օրենքով ուղղակիորեն նախատեսված դեպքերում, այլև այն դեպքում, երբ կողմերից թեկուզ մեկը դա պահանջում է։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-030": {
+          "questionId": "q2-030",
+          "questionSnapshot": {
+            "id": "q2-030",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch6",
+            "lessonId": "g11-l15",
+            "topicTitle": "Արտաքին քաղաքականություն, դիվանագիտություն, «փափուկ» և «խելացի» ուժ",
+            "pageNumber": 188,
+            "sourceLabel": "Դասագիրք 11 · Թեմա 6.2–6.3 (էջ 181–189, 2 միավոր)",
+            "prompt": "Միջազգային հարաբերությունների, ինտեգրման փուլերի և արտաքին քաղաքականության վերաբերյալ ո՞ր դատողությունն է սխալ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Արտաքին քաղաքականությունը պետության ռազմավարական ուղեգիծն է, մինչդեռ դիվանագիտությունը՝ այդ քաղաքականությունն իրականացնելու հիմնական խաղաղ գործիքն ու մեթոդը"
+              },
+              {
+                "key": "բ",
+                "text": "«Խելացի ուժը» (smart power) համադրում է ռազմատնտեսական «կոշտ ուժի» և մշակութային-արժեքային «փափուկ ուժի» գործիքակազմը"
+              },
+              {
+                "key": "գ",
+                "text": "Միջազգային համակարգում, ի տարբերություն ներպետական հասարակության, չկա մեկ միասնական համաշխարհային կառավարություն և իշխանությունների եռաճյուղ բաժանում"
+              },
+              {
+                "key": "դ",
+                "text": "Ազատ առևտրի գոտին տարածաշրջանային ինտեգրման ամենախորը փուլն է, քանի որ այն պարտադիր ենթադրում է միասնական արժույթ և ընդհանուր Կենտրոնական բանկ"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Ըստ 11-րդ դասարանի դասագրքի (էջ 181–183, 188)՝ ազատ առևտրի գոտին տնտեսական ինտեգրման նախնական փուլն է, իսկ միասնական արժույթը բնորոշ է ամենախորը փուլին՝ տնտեսական և արժութային միությանը (ազատ առևտրի գոտի → մաքսային միություն → ընդհանուր շուկա → արժութային միություն)։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-008": {
+          "questionId": "q2-008",
+          "questionSnapshot": {
+            "id": "q2-008",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch4",
+            "lessonId": "g11-l10",
+            "topicTitle": "Հայաստանի Անկախության հռչակագիր",
+            "pageNumber": 130,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 68 (2 միավոր)",
+            "prompt": "Հայաստանի Անկախության հռչակագրով․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "օրենքով ազդարարվել է անցում բազմակուսակցական համակարգին"
+              },
+              {
+                "key": "բ",
+                "text": "ազդարարվել է կոմունիստական կուսակցության վերացումը"
+              },
+              {
+                "key": "գ",
+                "text": "հռչակվել է կուսակցությունների գործունեության ազատությունը"
+              },
+              {
+                "key": "դ",
+                "text": "չի նշվում կուսակցությունների մասին"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "1990 թ. օգոստոսի 23-ի Հայաստանի Անկախության հռչակագրով հռչակվել է բազմակուսակցականություն և կուսակցությունների գործունեության ազատությունը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-002": {
+          "questionId": "q2-002",
+          "questionSnapshot": {
+            "id": "q2-002",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Քաղաքացիական իրավունքների պաշտպանության եղանակներ",
+            "pageNumber": 12,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 62 (2 միավոր)",
+            "prompt": "Քաղաքացիական իրավունքների պաշտպանության եղանակներից չէ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "պետական և տեղական ինքնակառավարման մարմնի ակտը դատարանի կողմից անվավեր ճանաչելը"
+              },
+              {
+                "key": "բ",
+                "text": "պետական և տեղական ինքնակառավարման մարմնի՝ օրենքին հակասող ակտը դատարանի կողմից չկիրառելը"
+              },
+              {
+                "key": "գ",
+                "text": "պատվի, արժանապատվության և գործարար համբավի պաշտպանությունը"
+              },
+              {
+                "key": "դ",
+                "text": "մարդու իրավունքների պաշտպանի ինստիտուտը"
+              }
+            ],
+            "correctOption": "դ",
+            "explanation": "Մարդու իրավունքների պաշտպանը սահմանադրական մարմին (ինստիտուտ) է, ոչ թե Քաղաքացիական օրենսգրքով սահմանված քաղաքացիական իրավունքների պաշտպանության եղանակ։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-019": {
+          "questionId": "q2-019",
+          "questionSnapshot": {
+            "id": "q2-019",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch6",
+            "lessonId": "g11-l14",
+            "topicTitle": "Աշխարհաքաղաքական դպրոցների համեմատություն",
+            "pageNumber": 174,
+            "sourceLabel": "UFAR Նմուշ-թեստ · Հարց 68 (2 միավոր)",
+            "prompt": "Նշված տարբերակներից ո՞րն է ճիշտ․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "Ժան Բոդենն իր «Պատմության աշխարհագրական առանցքը» գրքում բացատրում է բնական միջավայրի ազդեցությունը"
+              },
+              {
+                "key": "բ",
+                "text": "Ալֆրեդ Մեխենը առավելություն է տալիս պետության ծովային դիրքին"
+              },
+              {
+                "key": "գ",
+                "text": "«Մեծ տարածքների» գաղափարի հեղինակը Հելֆորդ Մաքինդերն է"
+              },
+              {
+                "key": "դ",
+                "text": "«Պոսիբիլիզմի» հայեցակարգը մշակել է Յոհան Չելենը"
+              }
+            ],
+            "correctOption": "բ",
+            "explanation": "Ալֆրեդ Մեխենը «Ծովային ուժի» հայեցակարգի հեղինակն է և գերակայություն էր տալիս պետության ծովային դիրքին։ «Պատմության աշխարհագրական առանցքը» Մաքինդերինն է, «Մեծ տարածքները»՝ Հաուսհոֆերինը։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-012": {
+          "questionId": "q2-012",
+          "questionSnapshot": {
+            "id": "q2-012",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Աշխատանքային կարգապահական տույժ",
+            "pageNumber": 33,
+            "sourceLabel": "UFAR 2026-2027 Փորձնական · Հարց 66 (2 միավոր)",
+            "prompt": "Կարգապահական տույժը կարող է կիրառվել․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "խախտումը հայտնաբերելուց հետո մեկ ամսվա ընթացքում"
+              },
+              {
+                "key": "բ",
+                "text": "խախտումը կատարելու օրվանից վեց ամիս անց"
+              },
+              {
+                "key": "գ",
+                "text": "միայն խախտումը հայտնաբերելու պահին"
+              },
+              {
+                "key": "դ",
+                "text": "խախտումը կատարելու օրվանից մեկ տարի անց"
+              }
+            ],
+            "correctOption": "ա",
+            "explanation": "Աշխատանքային օրենսգրքի համաձայն՝ կարգապահական տույժը կարող է կիրառվել խախտումը հայտնաբերելուց հետո մեկ ամսվա ընթացքում (բայց ոչ ուշ, քան խախտումը կատարելու օրվանից 6 ամսվա ընթացքում)։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "բ"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q2-007": {
+          "questionId": "q2-007",
+          "questionSnapshot": {
+            "id": "q2-007",
+            "type": "mcq",
+            "section": 2,
+            "points": 2,
+            "difficulty": "analytical",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch5",
+            "lessonId": "g11-l11",
+            "topicTitle": "Միջազգային իրավական պատասխանատվության ձևեր",
+            "pageNumber": 145,
+            "sourceLabel": "UFAR 2025-2026 · Հարց 67 (2 միավոր)",
+            "prompt": "Նշվածներից ո՞ր տարբերակում միջազգային իրավական պատասխանատվության ձևը չի համապատասխանում օրինակին․",
+            "options": [
+              {
+                "key": "ա",
+                "text": "ռեպարացիա․ օրինակ՝ իրավախախտ պետությունը նյութական վնասը հատուցում է դրամական ձևով"
+              },
+              {
+                "key": "բ",
+                "text": "ռեստիտուցիա․ օրինակ՝ ապօրինի վերցված գույքը բնեղենով վերադարձնելը"
+              },
+              {
+                "key": "գ",
+                "text": "ռեպրեսալիա․ օրինակ՝ ջրի որակի և մաքրության վերականգնում, որ կեղտոտվել էր իր մեղքով"
+              },
+              {
+                "key": "դ",
+                "text": "սատիսֆակցիա․ օրինակ՝ պաշտոնական ներողություն խնդրելը"
+              }
+            ],
+            "correctOption": "գ",
+            "explanation": "Ջրի որակի և մաքրության վերականգնումը ռեստորացիայի օրինակ է, ոչ թե ռեպրեսալիայի (ռեպրեսալիան պատասխան հարկադրական միջոց է, օրինակ՝ էմբարգո)։"
+          },
+          "lastWrongAnswer": {
+            "type": "mcq",
+            "selected": "ա"
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q3-006": {
+          "questionId": "q3-006",
+          "questionSnapshot": {
+            "id": "q3-006",
+            "type": "matching",
+            "section": 3,
+            "points": 4,
+            "difficulty": "matching",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Պարտավորությունների դադարման հիմքեր",
+            "pageNumber": 19,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 71 (4 միավոր)",
+            "prompt": "Համապատասխանեցնել պարտավորության դադարման հիմքը բովանդակությանը․",
+            "leftItems": [
+              {
+                "id": "1",
+                "text": "Պարտքի ներում"
+              },
+              {
+                "id": "2",
+                "text": "Նորացում"
+              },
+              {
+                "id": "3",
+                "text": "Հրաժարագին"
+              },
+              {
+                "id": "4",
+                "text": "Պարտապանի կամ պարտատիրոջ մահը"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "ա",
+                "text": "կողմերը համաձայնվում են հին պարտավորությունը փոխարինել նորով"
+              },
+              {
+                "id": "բ",
+                "text": "պարտատերը պարտապանին ազատում է իր պարտքից"
+              },
+              {
+                "id": "գ",
+                "text": "պարտավորությունը դադարում է, եթե անխզելիորեն կապված է նրանց անձի հետ"
+              },
+              {
+                "id": "դ",
+                "text": "պարտավորությունը դադարում է կատարման փոխարեն դրամ վճարելով կամ գույք հանձնելով"
+              }
+            ],
+            "correctPairs": {
+              "1": "բ",
+              "2": "ա",
+              "3": "դ",
+              "4": "գ"
+            },
+            "explanation": "Պարտքի ներում → ազատում պարտքից, Նորացում → փոխարինում նոր պարտավորությամբ, Հրաժարագին → դրամ վճարելով կամ գույք հանձնելով դադարում, Կողմի մահ → անձի հետ անխզելիորեն կապված պարտավորության դադարում։"
+          },
+          "lastWrongAnswer": {
+            "type": "matching",
+            "pairs": {}
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q3-007": {
+          "questionId": "q3-007",
+          "questionSnapshot": {
+            "id": "q3-007",
+            "type": "matching",
+            "section": 3,
+            "points": 4,
+            "difficulty": "matching",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch6",
+            "lessonId": "g11-l15",
+            "topicTitle": "Արցախի մելիքություններ",
+            "pageNumber": 187,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 72 (4 միավոր)",
+            "prompt": "Համապատասխանեցնել Արցախի մելիքությունները դրանցում իշխող տոհմերին․",
+            "leftItems": [
+              {
+                "id": "1",
+                "text": "Դիզակ"
+              },
+              {
+                "id": "2",
+                "text": "Խաչեն"
+              },
+              {
+                "id": "3",
+                "text": "Ջրաբերդ"
+              },
+              {
+                "id": "4",
+                "text": "Գյուլիստան"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "ա",
+                "text": "Մելիք-Բեգլարյաններ"
+              },
+              {
+                "id": "բ",
+                "text": "Հասան-Ջալալյաններ"
+              },
+              {
+                "id": "գ",
+                "text": "Մելիք-Իսրայելյաններ"
+              },
+              {
+                "id": "դ",
+                "text": "Մելիք-Եգանյաններ"
+              }
+            ],
+            "correctPairs": {
+              "1": "դ",
+              "2": "բ",
+              "3": "գ",
+              "4": "ա"
+            },
+            "explanation": "Դիզակ → Մելիք-Եգանյաններ, Խաչեն → Հասան-Ջալալյաններ, Ջրաբերդ → Մելիք-Իսրայելյաններ, Գյուլիստան → Մելիք-Բեգլարյաններ։"
+          },
+          "lastWrongAnswer": {
+            "type": "matching",
+            "pairs": {}
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q3-008": {
+          "questionId": "q3-008",
+          "questionSnapshot": {
+            "id": "q3-008",
+            "type": "matching",
+            "section": 3,
+            "points": 4,
+            "difficulty": "matching",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch5",
+            "lessonId": "g11-l13",
+            "topicTitle": "Միջազգային իրավական փաստաթղթերի տարեթվեր",
+            "pageNumber": 162,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 73 (4 միավոր)",
+            "prompt": "Համապատասխանեցնել փաստաթուղթը դրա ընդունման տարեթվին․",
+            "leftItems": [
+              {
+                "id": "1",
+                "text": "ՄԱԿ-ի կանոնադրություն"
+              },
+              {
+                "id": "2",
+                "text": "Եվրոպական վերանայված սոցիալական խարտիա"
+              },
+              {
+                "id": "3",
+                "text": "ԱՄՆ սահմանադրություն"
+              },
+              {
+                "id": "4",
+                "text": "Քաղաքացիական և քաղաքական իրավունքների միջազգային դաշնագիր"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "ա",
+                "text": "1787 թ."
+              },
+              {
+                "id": "բ",
+                "text": "1966 թ."
+              },
+              {
+                "id": "գ",
+                "text": "1945 թ."
+              },
+              {
+                "id": "դ",
+                "text": "1996 թ."
+              }
+            ],
+            "correctPairs": {
+              "1": "գ",
+              "2": "դ",
+              "3": "ա",
+              "4": "բ"
+            },
+            "explanation": "ՄԱԿ-ի կանոնադրություն՝ 1945 թ., Եվրոպական սոցիալական խարտիա՝ 1996 թ., ԱՄՆ սահմանադրություն՝ 1787 թ., Քաղաքացիական և քաղաքական իրավունքների դաշնագիր՝ 1966 թ.։"
+          },
+          "lastWrongAnswer": {
+            "type": "matching",
+            "pairs": {}
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q3-011": {
+          "questionId": "q3-011",
+          "questionSnapshot": {
+            "id": "q3-011",
+            "type": "matching",
+            "section": 3,
+            "points": 4,
+            "difficulty": "matching",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch1",
+            "lessonId": "g11-l2",
+            "topicTitle": "Գործարքների տեսակներ",
+            "pageNumber": 16,
+            "sourceLabel": "UFAR 2026-2027 Փորձնական · Հարց 74 (4 միավոր)",
+            "prompt": "Համապատասխանեցնել գործարքների տեսակները օրինակներին․",
+            "leftItems": [
+              {
+                "id": "1",
+                "text": "Երկկողմանի գործարք"
+              },
+              {
+                "id": "2",
+                "text": "Կամքի արատով գործարք"
+              },
+              {
+                "id": "3",
+                "text": "Անվավեր գործարքի հատուկ տեսակ"
+              },
+              {
+                "id": "4",
+                "text": "Միակողմանի գործարք"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "ա",
+                "text": "շինծու"
+              },
+              {
+                "id": "բ",
+                "text": "կտակ"
+              },
+              {
+                "id": "գ",
+                "text": "պայմանագիր"
+              },
+              {
+                "id": "դ",
+                "text": "ստրկացուցիչ"
+              }
+            ],
+            "correctPairs": {
+              "1": "գ",
+              "2": "դ",
+              "3": "ա",
+              "4": "բ"
+            },
+            "explanation": "Երկկողմանի → պայմանագիր, Կամքի արատով → ստրկացուցիչ, Անվավեր հատուկ տեսակ → շինծու, Միակողմանի → կտակ։"
+          },
+          "lastWrongAnswer": {
+            "type": "matching",
+            "pairs": {}
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        },
+        "q3-009": {
+          "questionId": "q3-009",
+          "questionSnapshot": {
+            "id": "q3-009",
+            "type": "matching",
+            "section": 3,
+            "points": 4,
+            "difficulty": "matching",
+            "textbookId": "grade11",
+            "chapterId": "g11-ch6",
+            "lessonId": "g11-l14",
+            "topicTitle": "Վիճելի տարածքներ և պետություններ",
+            "pageNumber": 181,
+            "sourceLabel": "UFAR 2022-2023 · Հարց 75 (4 միավոր)",
+            "prompt": "Համապատասխանեցնել վիճելի տարածքները համապատասխան պետություններին․",
+            "leftItems": [
+              {
+                "id": "1",
+                "text": "Գոլանի բարձրունքներ"
+              },
+              {
+                "id": "2",
+                "text": "Սաարի մարզ"
+              },
+              {
+                "id": "3",
+                "text": "Սիլեզիա"
+              },
+              {
+                "id": "4",
+                "text": "Տրանսիլվանիա"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "ա",
+                "text": "Հունգարիա և Ռումինիա"
+              },
+              {
+                "id": "բ",
+                "text": "Իսրայել և Սիրիա"
+              },
+              {
+                "id": "գ",
+                "text": "Ֆրանսիա և Գերմանիա"
+              },
+              {
+                "id": "դ",
+                "text": "Գերմանիա և Լեհաստան"
+              }
+            ],
+            "correctPairs": {
+              "1": "բ",
+              "2": "գ",
+              "3": "դ",
+              "4": "ա"
+            },
+            "explanation": "Գոլանի բարձրունքներ → Իսրայել և Սիրիա, Սաարի մարզ → Ֆրանսիա և Գերմանիա, Սիլեզիա → Գերմանիա և Լեհաստան, Տրանսիլվանիա → Հունգարիա և Ռումինիա։"
+          },
+          "lastWrongAnswer": {
+            "type": "matching",
+            "pairs": {
+              "1": "բ",
+              "2": "դ",
+              "3": "գ",
+              "4": "ա"
+            }
+          },
+          "wrongCount": 1,
+          "resolved": false,
+          "lastMissedAt": "2026-12-14T17:38:58.157Z"
+        }
+      },
+      "examHistory": [
+        {
+          "id": "exam-1797269934936",
+          "mode": "full",
+          "startedAt": "2026-12-14T17:37:28.824Z",
+          "completedAt": "2026-12-14T17:38:54.936Z",
+          "durationSeconds": 82,
+          "totalPoints": 4,
+          "maxPoints": 100,
+          "percentage": 4,
+          "sectionBreakdown": {
+            "section1": {
+              "earned": 2,
+              "max": 60,
+              "correct": 2,
+              "total": 60
+            },
+            "section2": {
+              "earned": 0,
+              "max": 20,
+              "correct": 0,
+              "total": 10
+            },
+            "section3": {
+              "earned": 2,
+              "max": 20,
+              "correct": 0,
+              "total": 5
+            }
+          },
+          "missedQuestionIds": [
+            "q1-019",
+            "q1-005",
+            "q1-053",
+            "q1-043",
+            "q1-041",
+            "q1-010",
+            "q1-067",
+            "q1-035",
+            "q1-057",
+            "q1-029",
+            "q1-013",
+            "q1-055",
+            "q1-047",
+            "q1-081",
+            "q1-074",
+            "q1-045",
+            "q1-090",
+            "q1-022",
+            "q1-076",
+            "q1-023",
+            "q1-094",
+            "q1-040",
+            "q1-001",
+            "q1-027",
+            "q1-073",
+            "q1-046",
+            "q1-021",
+            "q1-031",
+            "q1-039",
+            "q1-078",
+            "q1-033",
+            "q1-038",
+            "q1-049",
+            "q1-075",
+            "q1-011",
+            "q1-070",
+            "q1-093",
+            "q1-044",
+            "q1-066",
+            "q1-037",
+            "q1-051",
+            "q1-063",
+            "q1-065",
+            "q1-077",
+            "q1-050",
+            "q1-091",
+            "q1-025",
+            "q1-054",
+            "q1-042",
+            "q1-048",
+            "q1-062",
+            "q1-059",
+            "q1-017",
+            "q1-079",
+            "q1-030",
+            "q1-014",
+            "q1-085",
+            "q1-088",
+            "q2-010",
+            "q2-014",
+            "q2-022",
+            "q2-006",
+            "q2-030",
+            "q2-008",
+            "q2-002",
+            "q2-019",
+            "q2-012",
+            "q2-007",
+            "q3-006",
+            "q3-007",
+            "q3-008",
+            "q3-011",
+            "q3-009"
+          ]
+        }
+      ],
+      "aiGeneratedQuestions": []
+    }
+  }
+}

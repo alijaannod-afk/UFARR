@@ -65,10 +65,10 @@ export function QuestionCard({
 
   const sectionLabel =
     question.section === 1
-      ? '1-ին հատված · 1 միավոր'
+      ? '1-ին հատված · 1 մ'
       : question.section === 2
-        ? '2-րդ հատված (վերլուծական) · 2 միավոր'
-        : '3-րդ հատված (համապատասխանեցում) · 4 միավոր';
+        ? '2-րդ հատված · 2 մ'
+        : '3-րդ հատված · 4 մ';
 
   const triggerAiExplanation = async (answerToExplain: UserAnswerValue | null) => {
     setAiLoading(true);
@@ -135,7 +135,7 @@ export function QuestionCard({
   };
 
   return (
-    <article className="rounded-lg border border-hairline bg-surface p-5 sm:p-7">
+    <article className="rounded-xl border border-hairline bg-surface p-6 sm:p-8">
       {/* Unboxed inline metadata line */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3 text-xs text-ink-muted">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -337,17 +337,12 @@ export function QuestionCard({
 
       {/* Practice Submit Button */}
       {mode === 'practice' && !submitted && onSubmitAnswer && (
-        <div className="mt-6 flex items-center justify-between gap-4 border-t border-hairline pt-4">
-          <p className="text-xs text-ink-muted">
-            {question.type === 'matching'
-              ? 'Լրացրեք բոլոր 4 զույգերը՝ պատասխանը ստուգելու համար։'
-              : 'Ընտրեք ճիշտ տարբերակը և սեղմեք «Ստուգել պատասխանը»։'}
-          </p>
+        <div className="mt-6 flex justify-end border-t border-hairline pt-5">
           <button
             type="button"
             disabled={!canSubmitPractice || submitting}
             onClick={handleCheckPractice}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-ufar-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-ufar-navy-hover disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-ufar-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-ufar-navy-hover disabled:cursor-not-allowed disabled:opacity-40"
           >
             {submitting ? 'Ստուգվում է...' : 'Ստուգել պատասխանը'}
           </button>
@@ -385,16 +380,12 @@ export function QuestionCard({
           </div>
 
           {/* Standard Textbook-Grounded Explanation */}
-          <div className="rounded-md border border-hairline bg-canvas p-4 text-sm leading-6 text-ink">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ufar-navy">
-              Դասագրքային պարզաբանում
-            </p>
+          <div className="rounded-lg border border-hairline bg-canvas p-5 text-sm leading-6 text-ink">
+            <p className="text-xs font-semibold text-ufar-navy">Պարզաբանում</p>
             <p className="mt-1.5">{question.explanation}</p>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-3 text-xs text-ink-muted">
+            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-3 text-xs text-ink-muted">
               <span>
-                Աղբյուր՝ {book.shortTitle} ·{' '}
-                {chapter ? `${chapter.number}. ${chapter.title}` : question.topicTitle} · էջ{' '}
-                {question.pageNumber}
+                {book.shortTitle} · էջ {question.pageNumber}
               </span>
               <button
                 type="button"
@@ -405,31 +396,31 @@ export function QuestionCard({
                     topicTitle: chapter ? `${chapter.number}. ${chapter.title}` : question.topicTitle,
                   })
                 }
-                className="inline-flex items-center gap-1 font-semibold text-ufar-navy hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-ufar-navy hover:text-ufar-crimson transition-colors"
               >
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                Բացել դասագրքի էջ {question.pageNumber}-ը
+                Բացել էջ {question.pageNumber}-ը
               </button>
             </div>
           </div>
 
           {/* Gemini AI Detailed Tutor Explanation */}
           {!grade.isFullyCorrect && (
-            <div className="rounded-md border border-ufar-navy/20 bg-surface p-4 sm:p-5">
+            <div className="rounded-lg border border-ufar-navy/20 bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-sm font-semibold text-ufar-navy">
                   <Sparkles className="h-4 w-4 text-ufar-crimson" aria-hidden="true" />
-                  <span>Gemini AI ուսուցչի մանրամասն վերլուծություն</span>
+                  <span>Gemini AI վերլուծություն</span>
                 </div>
 
                 {!aiResult && !aiLoading && (
                   <button
                     type="button"
                     onClick={() => triggerAiExplanation(currentAnswer ?? null)}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-ufar-navy px-3.5 text-xs font-semibold text-white hover:bg-ufar-navy-hover"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-ufar-navy px-4 text-xs font-semibold text-white hover:bg-ufar-navy-hover"
                   >
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                    Ստանալ AI բացատրություն
+                    AI բացատրություն
                   </button>
                 )}
               </div>
