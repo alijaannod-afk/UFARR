@@ -1,29 +1,30 @@
 import type { ExamQuestion, TextbookId } from '../types/curriculum.ts';
-import { SECTION_1A_QUESTIONS } from './questionsPart1A.ts';
-import { SECTION_1B_QUESTIONS } from './questionsPart1B.ts';
-import { SECTION_2_QUESTIONS } from './questionsPart2.ts';
-import { SECTION_3_QUESTIONS } from './questionsPart3.ts';
+import { CHAPTER_QUESTION_BANKS } from './chapters/index.ts';
+import { GENERAL_EXAM_QUESTIONS, getGeneralExamPool } from './generalExam.ts';
 
-export const STATIC_QUESTIONS: ExamQuestion[] = [
-  ...SECTION_1A_QUESTIONS,
-  ...SECTION_1B_QUESTIONS,
-  ...SECTION_2_QUESTIONS,
-  ...SECTION_3_QUESTIONS,
-];
+export { CHAPTER_QUESTION_BANKS, GENERAL_EXAM_QUESTIONS, getGeneralExamPool };
+
+export const STATIC_QUESTIONS: ExamQuestion[] = GENERAL_EXAM_QUESTIONS;
 
 export function getQuestionsByChapter(
   chapterId: string,
   aiQuestions: ExamQuestion[] = [],
 ): ExamQuestion[] {
-  const combined = [...STATIC_QUESTIONS, ...aiQuestions];
-  return combined.filter((q) => q.chapterId === chapterId);
+  const staticChapterQuestions = CHAPTER_QUESTION_BANKS[chapterId] ?? [];
+  if (aiQuestions.length === 0) {
+    return staticChapterQuestions;
+  }
+  return [
+    ...staticChapterQuestions,
+    ...aiQuestions.filter((q) => q.chapterId === chapterId),
+  ];
 }
 
 export function getQuestionsByTextbook(
   textbookId: TextbookId,
   aiQuestions: ExamQuestion[] = [],
 ): ExamQuestion[] {
-  const combined = [...STATIC_QUESTIONS, ...aiQuestions];
+  const combined = getGeneralExamPool(aiQuestions);
   return combined.filter((q) => q.textbookId === textbookId);
 }
 

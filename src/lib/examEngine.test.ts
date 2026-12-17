@@ -81,8 +81,16 @@ test('Every static question and lesson keyTerm is strictly grounded within valid
       assert.deepEqual(keys, ['ա', 'բ', 'գ', 'դ'], `MCQ ${q.id} options keys invalid`);
       assert.ok(keys.includes(q.correctOption), `MCQ ${q.id} correctOption invalid`);
     } else {
-      assert.equal(q.leftItems.length, 4, `Matching ${q.id} must have 4 left items`);
-      assert.equal(q.rightItems.length, 4, `Matching ${q.id} must have 4 right items`);
+      assert.deepEqual(
+        q.leftItems.map((i) => i.id),
+        ['1', '2', '3', '4'],
+        `Matching ${q.id} leftItems ids invalid`,
+      );
+      assert.deepEqual(
+        q.rightItems.map((i) => i.id),
+        ['ա', 'բ', 'գ', 'դ'],
+        `Matching ${q.id} rightItems ids invalid`,
+      );
       const assigned = Object.values(q.correctPairs);
       assert.equal(new Set(assigned).size, 4, `Matching ${q.id} must be a 1-to-1 bijection`);
       for (const k of ['1', '2', '3', '4'] as const) {
@@ -264,3 +272,83 @@ test('Weak topic ranking prioritizes chapters with most active mistakes', () => 
   assert.equal(weak[0].chapterId, sampleQ.chapterId);
   assert.equal(weak[0].activeMistakes, 1);
 });
+
+test('Modular chapter banks map 1-to-1 to all 13 active UFAR exam chapters and preserve all 400 Grade 9 Chapter 1 questions', async () => {
+  const { CHAPTER_QUESTION_BANKS, GENERAL_EXAM_QUESTIONS, getQuestionsByChapter } = await import(
+    '../data/questions'
+  );
+
+  const activeChapterIds = CHAPTERS.map((c) => c.id).sort();
+  const bankChapterIds = Object.keys(CHAPTER_QUESTION_BANKS).sort();
+  assert.deepEqual(bankChapterIds, activeChapterIds);
+
+  for (const chId of activeChapterIds) {
+    const bankQs = CHAPTER_QUESTION_BANKS[chId];
+    assert.ok(bankQs.length >= 1, `Chapter bank ${chId} should not be empty`);
+    for (const q of bankQs) {
+      assert.equal(q.chapterId, chId, `Question ${q.id} placed in wrong chapter bank ${chId}`);
+    }
+  }
+
+  // Grade 9 Chapter 1 must contain all 400 imported questions + 8 preserved UFAR questions = 408
+  const g9Ch1 = getQuestionsByChapter('g9-ch1');
+  assert.equal(g9Ch1.length, 408);
+  const imported = g9Ch1.filter((q) => q.id.startsWith('g9-ch1-q'));
+  assert.equal(imported.length, 400);
+  assert.equal(imported.filter((q) => q.section === 1 && q.points === 1).length, 320);
+  assert.equal(imported.filter((q) => q.section === 2 && q.points === 2).length, 50);
+  assert.equal(imported.filter((q) => q.section === 3 && q.points === 4).length, 30);
+
+  // Spot-check exact answers and cleaned OCR text on key questions
+  const q1 = imported.find((q) => q.id === 'g9-ch1-q001') as McqQuestion;
+  assert.equal(q1.correctOption, 'բ');
+  const q194 = imported.find((q) => q.id === 'g9-ch1-q194') as McqQuestion;
+  assert.ok(q194.options.some((o) => o.text.includes('գիլդիաների')));
+  const q321 = imported.find((q) => q.id === 'g9-ch1-q321') as McqQuestion;
+  assert.equal(q321.section, 2);
+  assert.equal(q321.points, 2);
+  assert.equal(q321.correctOption, 'գ');
+  const q382 = imported.find((q) => q.id === 'g9-ch1-q382') as MatchingQuestion;
+  assert.deepEqual(q382.correctPairs, { '1': 'բ', '2': 'ա', '3': 'դ', '4': 'գ' });
+  const q400 = imported.find((q) => q.id === 'g9-ch1-q400') as MatchingQuestion;
+  assert.deepEqual(q400.correctPairs, { '1': 'բ', '2': 'ա', '3': 'դ', '4': 'գ' });
+  assert.ok(q400.pageNumber >= 3 && q400.pageNumber <= 39);
+
+  // Grade 9 Chapter 2 must contain all 400 imported questions + 1 preserved UFAR question = 401
+  const g9Ch2 = getQuestionsByChapter('g9-ch2');
+  assert.equal(g9Ch2.length, 401);
+  const importedCh2 = g9Ch2.filter((q) => q.id.startsWith('g9-ch2-q'));
+  assert.equal(importedCh2.length, 400);
+  assert.equal(importedCh2.filter((q) => q.section === 1 && q.points === 1).length, 320);
+  assert.equal(importedCh2.filter((q) => q.section === 2 && q.points === 2).length, 50);
+  assert.equal(importedCh2.filter((q) => q.section === 3 && q.points === 4).length, 30);
+
+  const ch2Q1 = importedCh2.find((q) => q.id === 'g9-ch2-q001') as McqQuestion;
+  assert.equal(ch2Q1.correctOption, 'բ');
+  assert.ok(ch2Q1.prompt.includes('Մահաթմա Գանդի') || ch2Q1.options.some((o) => o.text.includes('Մահաթմա Գանդի')));
+  const ch2Q14 = importedCh2.find((q) => q.id === 'g9-ch2-q014') as McqQuestion;
+  assert.equal(ch2Q14.correctOption, 'գ');
+  const ch2Q321 = importedCh2.find((q) => q.id === 'g9-ch2-q321') as McqQuestion;
+  assert.equal(ch2Q321.section, 2);
+  assert.equal(ch2Q321.points, 2);
+  assert.equal(ch2Q321.correctOption, 'գ');
+  const ch2Q352 = importedCh2.find((q) => q.id === 'g9-ch2-q352') as McqQuestion;
+  assert.equal(ch2Q352.correctOption, 'բ');
+  assert.ok(ch2Q352.pageNumber >= 40 && ch2Q352.pageNumber <= 58);
+  const ch2Q371 = importedCh2.find((q) => q.id === 'g9-ch2-q371') as MatchingQuestion;
+  assert.deepEqual(ch2Q371.correctPairs, { '1': 'բ', '2': 'ա', '3': 'դ', '4': 'գ' });
+  const ch2Q400 = importedCh2.find((q) => q.id === 'g9-ch2-q400') as MatchingQuestion;
+  assert.deepEqual(ch2Q400.correctPairs, { '1': 'բ', '2': 'ա', '3': 'դ', '4': 'գ' });
+  assert.ok(ch2Q400.pageNumber >= 40 && ch2Q400.pageNumber <= 58);
+
+  // Total static question bank must now equal 945
+  assert.equal(STATIC_QUESTIONS.length, 945);
+
+  // General exam draws across all 3 textbooks fairly (not dominated by a single chapter)
+  const fullExam = buildMockExam(GENERAL_EXAM_QUESTIONS, 'full', 123);
+  const textbooksCovered = new Set(fullExam.questions.map((q) => q.textbookId));
+  assert.deepEqual([...textbooksCovered].sort(), ['grade10', 'grade11', 'grade9']);
+  const chaptersCovered = new Set(fullExam.questions.map((q) => q.chapterId));
+  assert.ok(chaptersCovered.size >= 10, `Expected >=10 chapters in full exam, got ${chaptersCovered.size}`);
+});
+

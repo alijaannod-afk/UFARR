@@ -95,6 +95,48 @@ export interface MockExamSpec {
   maxPoints: number;
 }
 
+function selectBalancedByChapter<T extends ExamQuestion>(
+  items: T[],
+  count: number,
+  seed: number,
+): T[] {
+  if (items.length <= count) {
+    return deterministicShuffle(items, seed);
+  }
+
+  const byChapter = new Map<string, T[]>();
+  for (const item of items) {
+    const bucket = byChapter.get(item.chapterId);
+    if (bucket) {
+      bucket.push(item);
+    } else {
+      byChapter.set(item.chapterId, [item]);
+    }
+  }
+
+  const chapterKeys = deterministicShuffle(Array.from(byChapter.keys()), seed + 3);
+  const queues = chapterKeys.map((key, idx) =>
+    deterministicShuffle(byChapter.get(key)!, seed + 17 * (idx + 1)),
+  );
+
+  const picked: T[] = [];
+  let round = 0;
+  while (picked.length < count) {
+    let addedInRound = false;
+    for (const qList of queues) {
+      if (round < qList.length) {
+        picked.push(qList[round]);
+        addedInRound = true;
+        if (picked.length === count) break;
+      }
+    }
+    if (!addedInRound) break;
+    round += 1;
+  }
+
+  return deterministicShuffle(picked, seed + 53);
+}
+
 /**
  * Generates an official UFAR-proportioned mock exam:
  * - Full mode: 60 Section 1 (1pt) + 10 Section 2 (2pt) + 5 Section 3 (4pt) = 75 questions / 100 points / 150 min (2.5 hours)
@@ -105,29 +147,28 @@ export function buildMockExam(
   mode: 'full' | 'express',
   seed: number = Date.now(),
 ): MockExamSpec {
-  const sec1 = deterministicShuffle(
-    pool.filter((q): q is McqQuestion => q.type === 'mcq' && q.section === 1),
-    seed + 11,
-  );
-  const sec2 = deterministicShuffle(
-    pool.filter((q): q is McqQuestion => q.type === 'mcq' && q.section === 2),
-    seed + 23,
-  );
-  const sec3 = deterministicShuffle(
-    pool.filter((q): q is MatchingQuestion => q.type === 'matching' && q.section === 3),
-    seed + 37,
-  );
-
   const counts =
     mode === 'full'
       ? { s1: 60, s2: 10, s3: 5, durationSeconds: 150 * 60 }
       : { s1: 16, s2: 6, s3: 3, durationSeconds: 45 * 60 };
 
-  const selected: ExamQuestion[] = [
-    ...sec1.slice(0, counts.s1),
-    ...sec2.slice(0, counts.s2),
-    ...sec3.slice(0, counts.s3),
-  ];
+  const sec1 = selectBalancedByChapter(
+    pool.filter((q): q is McqQuestion => q.type === 'mcq' && q.section === 1),
+    counts.s1,
+    seed + 11,
+  );
+  const sec2 = selectBalancedByChapter(
+    pool.filter((q): q is McqQuestion => q.type === 'mcq' && q.section === 2),
+    counts.s2,
+    seed + 23,
+  );
+  const sec3 = selectBalancedByChapter(
+    pool.filter((q): q is MatchingQuestion => q.type === 'matching' && q.section === 3),
+    counts.s3,
+    seed + 37,
+  );
+
+  const selected: ExamQuestion[] = [...sec1, ...sec2, ...sec3];
 
   const maxPoints = selected.reduce((sum, q) => sum + q.points, 0);
 

@@ -4,6 +4,8 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Loader2,
   Sparkles,
 } from 'lucide-react';
@@ -45,6 +47,7 @@ export function ChapterPracticeView({
     initialChapterId ?? getChaptersByTextbook(initialTextbookId)[0]?.id ?? CHAPTERS[0].id,
   );
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [sectionFilter, setSectionFilter] = useState<'all' | ExamSection>('all');
   const [submittedMap, setSubmittedMap] = useState<Record<string, UserAnswerValue>>({});
   const [aiSection, setAiSection] = useState<ExamSection>(1);
   const [generatingAi, setGeneratingAi] = useState(false);
@@ -59,19 +62,47 @@ export function ChapterPracticeView({
   const activeChapter =
     CHAPTERS.find((c) => c.id === selectedChapterId) ?? textbookChapters[0] ?? CHAPTERS[0];
 
-  const chapterQuestions = useMemo(
+  const allChapterQuestions = useMemo(
     () => getQuestionsByChapter(activeChapter.id, profile.aiGeneratedQuestions),
     [activeChapter.id, profile.aiGeneratedQuestions],
   );
 
+  const sectionCounts = useMemo(() => {
+    let s1 = 0;
+    let s2 = 0;
+    let s3 = 0;
+    for (const q of allChapterQuestions) {
+      if (q.section === 1) s1 += 1;
+      else if (q.section === 2) s2 += 1;
+      else s3 += 1;
+    }
+    return { all: allChapterQuestions.length, 1: s1, 2: s2, 3: s3 };
+  }, [allChapterQuestions]);
+
+  const chapterQuestions = useMemo(
+    () =>
+      sectionFilter === 'all'
+        ? allChapterQuestions
+        : allChapterQuestions.filter((q) => q.section === sectionFilter),
+    [allChapterQuestions, sectionFilter],
+  );
+
   const safeIndex = Math.min(currentIndex, Math.max(0, chapterQuestions.length - 1));
   const activeQuestion = chapterQuestions[safeIndex];
+
+  const PAGE_SIZE = 20;
+  const totalPages = Math.max(1, Math.ceil(chapterQuestions.length / PAGE_SIZE));
+  const currentPage = Math.floor(safeIndex / PAGE_SIZE);
+  const pageStartIdx = currentPage * PAGE_SIZE;
+  const pageEndIdx = Math.min(chapterQuestions.length, pageStartIdx + PAGE_SIZE);
+  const visibleStepperQuestions = chapterQuestions.slice(pageStartIdx, pageEndIdx);
 
   const handleSelectTextbook = (tbId: TextbookId) => {
     setSelectedTextbook(tbId);
     const firstCh = getChaptersByTextbook(tbId)[0];
     if (firstCh) {
       setSelectedChapterId(firstCh.id);
+      setSectionFilter('all');
       setCurrentIndex(0);
       setAiGenError(null);
       setAiGenNotice(null);
@@ -80,9 +111,15 @@ export function ChapterPracticeView({
 
   const handleSelectChapter = (chapterId: string) => {
     setSelectedChapterId(chapterId);
+    setSectionFilter('all');
     setCurrentIndex(0);
     setAiGenError(null);
     setAiGenNotice(null);
+  };
+
+  const handleSelectSectionFilter = (nextFilter: 'all' | ExamSection) => {
+    setSectionFilter(nextFilter);
+    setCurrentIndex(0);
   };
 
   const handlePracticeSubmit = async (answer: UserAnswerValue) => {
@@ -109,6 +146,7 @@ export function ChapterPracticeView({
         activeChapter.id,
         res.profile.aiGeneratedQuestions,
       );
+      setSectionFilter('all');
       const newIdx = updatedList.findIndex((q) => q.id === res.question.id);
       if (newIdx >= 0) {
         setCurrentIndex(newIdx);
@@ -239,7 +277,7 @@ export function ChapterPracticeView({
                 </h2>
                 <p className="mt-1 text-xs text-ink-muted tabular-nums">
                   {activeBook.shortTitle} · էջ {activeChapter.pageStart}–{activeChapter.pageEnd} ·{' '}
-                  {answeredCount}/{chapterQuestions.length} պատասխանված · {correctCount} ճիշտ
+                  {answeredCount}/{allChapterQuestions.length} պատասխանված · {correctCount} ճիշտ
                 </p>
               </div>
 
@@ -307,33 +345,103 @@ export function ChapterPracticeView({
             )}
           </div>
 
-          {/* Question Stepper Palette */}
-          {chapterQuestions.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5" aria-label="Գլխի հարցերի համարներ">
-              {chapterQuestions.map((q, idx) => {
-                const isCurrent = idx === safeIndex;
-                const isCorrectPreviously = chapterProg?.correctIds.includes(q.id);
-                const isAnsweredPreviously = chapterProg?.answeredIds.includes(q.id);
-                return (
-                  <button
-                    key={q.id}
-                    type="button"
-                    onClick={() => setCurrentIndex(idx)}
-                    aria-current={isCurrent ? 'step' : undefined}
-                    className={`h-9 min-w-9 rounded-md border px-2 font-mono text-xs font-semibold tabular-nums transition-colors ${
-                      isCurrent
-                        ? 'border-ufar-navy bg-ufar-navy text-white'
-                        : isCorrectPreviously
-                          ? 'border-emerald-700/40 bg-emerald-50 text-emerald-900'
-                          : isAnsweredPreviously
-                            ? 'border-ufar-crimson/40 bg-red-50 text-ufar-crimson'
-                            : 'border-hairline bg-surface text-ink-muted hover:border-ufar-navy/40'
-                    }`}
+          {/* Section Filter & Paginated Question Stepper Palette */}
+          {allChapterQuestions.length > 0 && (
+            <div className="space-y-3">
+              {allChapterQuestions.length > 10 && (
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div
+                    role="group"
+                    aria-label="Ֆիլտրել ըստ քննական հատվածի"
+                    className="inline-flex flex-wrap rounded-lg border border-hairline bg-surface p-1"
                   >
-                    {idx + 1}
-                  </button>
-                );
-              })}
+                    {(
+                      [
+                        { id: 'all' as const, label: 'Բոլորը', count: sectionCounts.all },
+                        { id: 1 as const, label: '1-ին հատված (1 մ)', count: sectionCounts[1] },
+                        { id: 2 as const, label: '2-րդ հատված (2 մ)', count: sectionCounts[2] },
+                        { id: 3 as const, label: '3-րդ հատված (4 մ)', count: sectionCounts[3] },
+                      ] as const
+                    )
+                      .filter((tab) => tab.id === 'all' || tab.count > 0)
+                      .map((tab) => {
+                        const isActive = sectionFilter === tab.id;
+                        return (
+                          <button
+                            key={String(tab.id)}
+                            type="button"
+                            onClick={() => handleSelectSectionFilter(tab.id)}
+                            className={`min-h-9 rounded-md px-3 text-xs font-semibold tabular-nums transition-colors whitespace-nowrap ${
+                              isActive
+                                ? 'bg-ufar-navy text-white'
+                                : 'text-ink-muted hover:text-ufar-navy'
+                            }`}
+                          >
+                            {tab.label} ({tab.count})
+                          </button>
+                        );
+                      })}
+                  </div>
+
+                  {totalPages > 1 && (
+                    <div className="inline-flex items-center gap-1.5 text-xs text-ink-muted tabular-nums">
+                      <button
+                        type="button"
+                        aria-label="Նախորդ հարցերի խումբը"
+                        disabled={currentPage === 0}
+                        onClick={() => setCurrentIndex(Math.max(0, (currentPage - 1) * PAGE_SIZE))}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-hairline bg-surface text-ufar-navy hover:border-ufar-navy/40 disabled:opacity-40"
+                      >
+                        <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <span className="min-w-24 text-center font-mono font-semibold text-ufar-navy">
+                        {pageStartIdx + 1}–{pageEndIdx} / {chapterQuestions.length}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label="Հաջորդ հարցերի խումբը"
+                        disabled={currentPage >= totalPages - 1}
+                        onClick={() =>
+                          setCurrentIndex(
+                            Math.min(chapterQuestions.length - 1, (currentPage + 1) * PAGE_SIZE),
+                          )
+                        }
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-hairline bg-surface text-ufar-navy hover:border-ufar-navy/40 disabled:opacity-40"
+                      >
+                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-1.5" aria-label="Գլխի հարցերի համարներ">
+                {visibleStepperQuestions.map((q, offset) => {
+                  const idx = pageStartIdx + offset;
+                  const isCurrent = idx === safeIndex;
+                  const isCorrectPreviously = chapterProg?.correctIds.includes(q.id);
+                  const isAnsweredPreviously = chapterProg?.answeredIds.includes(q.id);
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => setCurrentIndex(idx)}
+                      aria-current={isCurrent ? 'step' : undefined}
+                      className={`h-9 min-w-9 rounded-md border px-2 font-mono text-xs font-semibold tabular-nums transition-colors ${
+                        isCurrent
+                          ? 'border-ufar-navy bg-ufar-navy text-white'
+                          : isCorrectPreviously
+                            ? 'border-emerald-700/40 bg-emerald-50 text-emerald-900'
+                            : isAnsweredPreviously
+                              ? 'border-ufar-crimson/40 bg-red-50 text-ufar-crimson'
+                              : 'border-hairline bg-surface text-ink-muted hover:border-ufar-navy/40'
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
 
