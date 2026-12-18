@@ -26,6 +26,18 @@ export interface KeyTerm {
   page: number;
 }
 
+export interface LessonGuideTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface LessonGuideSection {
+  heading: string;
+  paragraphs?: string[];
+  items?: string[];
+  table?: LessonGuideTable;
+}
+
 export interface LessonNote {
   id: string;
   textbookId: TextbookId;
@@ -38,6 +50,8 @@ export interface LessonNote {
   keyPoints: string[];
   keyTerms: KeyTerm[];
   examTips: string;
+  detailedGuideLabel?: string;
+  detailedSections?: LessonGuideSection[];
 }
 
 export interface ChapterMeta {

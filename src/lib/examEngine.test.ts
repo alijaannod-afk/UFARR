@@ -543,8 +543,8 @@ test('Modular chapter banks map 1-to-1 to all 13 active UFAR exam chapters and p
     }
   }
 
-  // Total static question bank must now equal 4453
-  assert.equal(STATIC_QUESTIONS.length, 4453);
+  // Total static question bank must now equal 5736
+  assert.equal(STATIC_QUESTIONS.length, 5736);
 
   // Grade 10 Theme 2 must contain all 400 imported questions + 14 preserved UFAR questions = 414
   const g10Ch2 = getQuestionsByChapter('g10-ch2');
@@ -608,9 +608,9 @@ test('Modular chapter banks map 1-to-1 to all 13 active UFAR exam chapters and p
   assert.deepEqual(g11Ch1Q400.correctPairs, { '1': 'գ', '2': 'ա', '3': 'բ', '4': 'դ' });
   assert.ok(g11Ch1Q400.pageNumber >= 5 && g11Ch1Q400.pageNumber <= 45);
 
-  // Grade 11 Theme 3 must contain all 400 imported questions + 7 preserved UFAR questions = 407
+  // Grade 11 Theme 3 must contain 400 imported + 83 unique supplementary + 7 preserved UFAR questions = 490
   const g11Ch3 = getQuestionsByChapter('g11-ch3');
-  assert.equal(g11Ch3.length, 407);
+  assert.equal(g11Ch3.length, 490);
   assert.ok(g11Ch3.some((q) => q.id === 'q1-021'));
   assert.ok(g11Ch3.some((q) => q.id === 'q3-016'));
   const importedG11Ch3 = g11Ch3.filter((q) => q.id.startsWith('g11-ch3-q'));
@@ -618,6 +618,12 @@ test('Modular chapter banks map 1-to-1 to all 13 active UFAR exam chapters and p
   assert.equal(importedG11Ch3.filter((q) => q.section === 1 && q.points === 1).length, 280);
   assert.equal(importedG11Ch3.filter((q) => q.section === 2 && q.points === 2).length, 80);
   assert.equal(importedG11Ch3.filter((q) => q.section === 3 && q.points === 4).length, 40);
+
+  const extraG11Ch3 = g11Ch3.filter((q) => q.id.startsWith('g11-ch3-s'));
+  assert.equal(extraG11Ch3.length, 83);
+  assert.equal(extraG11Ch3.filter((q) => q.section === 1 && q.points === 1).length, 39);
+  assert.equal(extraG11Ch3.filter((q) => q.section === 2 && q.points === 2).length, 24);
+  assert.equal(extraG11Ch3.filter((q) => q.section === 3 && q.points === 4).length, 20);
 
   const g11Ch3Q1 = importedG11Ch3.find((q) => q.id === 'g11-ch3-q001') as McqQuestion;
   assert.equal(g11Ch3Q1.correctOption, 'բ');
@@ -634,8 +640,66 @@ test('Modular chapter banks map 1-to-1 to all 13 active UFAR exam chapters and p
   assert.deepEqual(g11Ch3Q400.correctPairs, { '1': 'բ', '2': 'դ', '3': 'ա', '4': 'գ' });
   assert.ok(g11Ch3Q400.pageNumber >= 77 && g11Ch3Q400.pageNumber <= 108);
 
-  for (const q of [...importedG11Ch1, ...importedG11Ch3]) {
-    assert.ok(!/[\u0600-\u06FF\u0E00-\u0E7F\u0400-\u04FF\u4E00-\u9FFF]/.test(JSON.stringify(q)), `OCR glitch in ${q.id}`);
+  // Grade 11 Theme 4 must contain 400 imported + 4 preserved UFAR questions = 404
+  const g11Ch4 = getQuestionsByChapter('g11-ch4');
+  assert.equal(g11Ch4.length, 404);
+  assert.ok(g11Ch4.some((q) => q.id === 'q1-064'));
+  assert.ok(g11Ch4.some((q) => q.id === 'q3-005'));
+  const importedG11Ch4 = g11Ch4.filter((q) => q.id.startsWith('g11-ch4-q'));
+  assert.equal(importedG11Ch4.length, 400);
+  assert.equal(importedG11Ch4.filter((q) => q.section === 1 && q.points === 1).length, 280);
+  assert.equal(importedG11Ch4.filter((q) => q.section === 2 && q.points === 2).length, 80);
+  assert.equal(importedG11Ch4.filter((q) => q.section === 3 && q.points === 4).length, 40);
+  const g11Ch4Q91 = importedG11Ch4.find((q) => q.id === 'g11-ch4-q091') as MatchingQuestion;
+  assert.deepEqual(g11Ch4Q91.correctPairs, { '1': 'ա', '2': 'դ', '3': 'գ', '4': 'բ' });
+
+  // Grade 11 Theme 5 must contain 400 imported + 16 preserved UFAR questions = 416
+  const g11Ch5 = getQuestionsByChapter('g11-ch5');
+  assert.equal(g11Ch5.length, 416);
+  assert.ok(g11Ch5.some((q) => q.id === 'q1-029'));
+  assert.ok(g11Ch5.some((q) => q.id === 'q3-020'));
+  const importedG11Ch5 = g11Ch5.filter((q) => q.id.startsWith('g11-ch5-q'));
+  assert.equal(importedG11Ch5.length, 400);
+  assert.equal(importedG11Ch5.filter((q) => q.section === 1 && q.points === 1).length, 280);
+  assert.equal(importedG11Ch5.filter((q) => q.section === 2 && q.points === 2).length, 80);
+  assert.equal(importedG11Ch5.filter((q) => q.section === 3 && q.points === 4).length, 40);
+  const g11Ch5Q91 = importedG11Ch5.find((q) => q.id === 'g11-ch5-q091') as MatchingQuestion;
+  assert.deepEqual(g11Ch5Q91.correctPairs, { '1': 'ա', '2': 'գ', '3': 'դ', '4': 'բ' });
+
+  // Grade 11 Theme 6 must contain 400 imported + 11 preserved UFAR questions = 411
+  const g11Ch6 = getQuestionsByChapter('g11-ch6');
+  assert.equal(g11Ch6.length, 411);
+  assert.ok(g11Ch6.some((q) => q.id === 'q1-028'));
+  assert.ok(g11Ch6.some((q) => q.id === 'q3-010'));
+  const importedG11Ch6 = g11Ch6.filter((q) => q.id.startsWith('g11-ch6-q'));
+  assert.equal(importedG11Ch6.length, 400);
+  assert.equal(importedG11Ch6.filter((q) => q.section === 1 && q.points === 1).length, 280);
+  assert.equal(importedG11Ch6.filter((q) => q.section === 2 && q.points === 2).length, 80);
+  assert.equal(importedG11Ch6.filter((q) => q.section === 3 && q.points === 4).length, 40);
+  const g11Ch6Q91 = importedG11Ch6.find((q) => q.id === 'g11-ch6-q091') as MatchingQuestion;
+  assert.deepEqual(g11Ch6Q91.correctPairs, { '1': 'գ', '2': 'դ', '3': 'բ', '4': 'ա' });
+
+  const allNewG11 = [
+    ...importedG11Ch1,
+    ...importedG11Ch3,
+    ...extraG11Ch3,
+    ...importedG11Ch4,
+    ...importedG11Ch5,
+    ...importedG11Ch6,
+  ];
+  for (const q of allNewG11) {
+    assert.ok(
+      !/[\u0600-\u06FF\u0E00-\u0E7F\u0400-\u04FF\u4E00-\u9FFF\uFB13-\uFB17\uFEFF]/.test(JSON.stringify(q)),
+      `OCR/ligature glitch in ${q.id}`,
+    );
+    if (q.type === 'matching') {
+      for (const item of [...q.leftItems, ...q.rightItems]) {
+        assert.ok(
+          !/\b1\s*2\s*$|\b3\s*4\s*$|\b1\s+2\s+3\s+4\b|Պատասխան(?![ա-ֆԱ-Ֆ])/.test(item.text),
+          `Leaked table artifact in ${q.id} (${item.id}): ${item.text}`,
+        );
+      }
+    }
   }
 
   // General exam draws across all 3 textbooks fairly (not dominated by a single chapter)

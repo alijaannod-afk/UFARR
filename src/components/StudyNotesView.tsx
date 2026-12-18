@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, Lightbulb, Search } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, ChevronUp, Lightbulb, Search } from 'lucide-react';
 import {
   CHAPTERS,
   EXCLUDED_SCOPE_NOTES,
@@ -7,12 +7,24 @@ import {
   TEXTBOOKS,
   TEXTBOOK_LIST,
 } from '../data/curriculum';
-import type { TextbookId } from '../types/curriculum';
+import type { LessonNote, TextbookId } from '../types/curriculum';
 import type { PdfViewerTarget } from './PdfViewerModal';
 
 interface StudyNotesViewProps {
   onPracticeChapter: (chapterId: string, textbookId: TextbookId) => void;
   onOpenPdf: (target: PdfViewerTarget) => void;
+}
+
+function matchesDetailedSections(note: LessonNote, query: string): boolean {
+  if (!note.detailedSections?.length) return false;
+  return note.detailedSections.some(
+    (sec) =>
+      sec.heading.toLowerCase().includes(query) ||
+      sec.paragraphs?.some((p) => p.toLowerCase().includes(query)) ||
+      sec.items?.some((it) => it.toLowerCase().includes(query)) ||
+      sec.table?.headers.some((h) => h.toLowerCase().includes(query)) ||
+      sec.table?.rows.some((row) => row.some((cell) => cell.toLowerCase().includes(query))),
+  );
 }
 
 export function StudyNotesView({
@@ -21,25 +33,38 @@ export function StudyNotesView({
 }: StudyNotesViewProps) {
   const [selectedTextbook, setSelectedTextbook] = useState<'all' | TextbookId>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+
+  const toggleExpanded = (id: string) => {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredNotes = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
     return LESSON_NOTES.filter((note) => {
       if (selectedTextbook !== 'all' && note.textbookId !== selectedTextbook) {
         return false;
       }
-      if (!q) return true;
+      if (!normalizedQuery) return true;
       return (
-        note.title.toLowerCase().includes(q) ||
-        note.summary.toLowerCase().includes(q) ||
-        note.keyPoints.some((kp) => kp.toLowerCase().includes(q)) ||
+        note.title.toLowerCase().includes(normalizedQuery) ||
+        note.summary.toLowerCase().includes(normalizedQuery) ||
+        note.keyPoints.some((kp) => kp.toLowerCase().includes(normalizedQuery)) ||
         note.keyTerms.some(
           (kt) =>
-            kt.term.toLowerCase().includes(q) || kt.definition.toLowerCase().includes(q),
-        )
+            kt.term.toLowerCase().includes(normalizedQuery) ||
+            kt.definition.toLowerCase().includes(normalizedQuery),
+        ) ||
+        matchesDetailedSections(note, normalizedQuery)
       );
     });
-  }, [selectedTextbook, searchQuery]);
+  }, [selectedTextbook, normalizedQuery]);
 
   return (
     <div className="space-y-6">
@@ -127,11 +152,17 @@ export function StudyNotesView({
           {filteredNotes.map((note) => {
             const book = TEXTBOOKS[note.textbookId];
             const chapter = CHAPTERS.find((c) => c.id === note.chapterId);
+            const hasDetails = Boolean(note.detailedSections?.length);
+            const autoExpanded =
+              Boolean(normalizedQuery) && matchesDetailedSections(note, normalizedQuery);
+            const isExpanded = hasDetails && (expandedIds.has(note.id) || autoExpanded);
 
             return (
               <article
                 key={note.id}
-                className="flex flex-col justify-between rounded-xl border border-hairline bg-surface p-7"
+                className={`flex flex-col justify-between rounded-xl border border-hairline bg-surface p-7 ${
+                  isExpanded ? 'lg:col-span-2' : ''
+                }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
@@ -189,6 +220,85 @@ export function StudyNotesView({
                     </p>
                     <p className="mt-1 text-xs leading-5 text-ink">{note.examTips}</p>
                   </div>
+
+                  {/* Expandable Complete Study Guide */}
+                  {hasDetails && (
+                    <div className="mt-4 border-t border-hairline pt-4">
+                      <button
+                        type="button"
+                        onClick={() => toggleExpanded(note.id)}
+                        aria-expanded={isExpanded}
+                        className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-ufar-navy/25 bg-canvas px-4 text-xs font-semibold text-ufar-navy transition-colors hover:bg-ufar-navy hover:text-white"
+                      >
+                        {isExpanded ? (
+                          <ChevronUp className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        )}
+                        {note.detailedGuideLabel || 'Ամբողջական կոնսպեկտ'}
+                      </button>
+
+                      {isExpanded && note.detailedSections && (
+                        <div className="mt-4 space-y-6 rounded-lg border border-hairline bg-canvas p-5">
+                          {note.detailedSections.map((sec, sIdx) => (
+                            <section key={sIdx} className="space-y-3">
+                              <h3 className="font-editorial text-base font-bold text-ufar-navy">
+                                {sec.heading}
+                              </h3>
+                              {sec.paragraphs?.map((p, pIdx) => (
+                                <p key={pIdx} className="text-sm leading-6 text-ink">
+                                  {p}
+                                </p>
+                              ))}
+                              {sec.table && (
+                                <div className="overflow-x-auto rounded-lg border border-hairline bg-surface">
+                                  <table className="w-full border-collapse text-left text-xs leading-5">
+                                    <thead>
+                                      <tr className="border-b border-hairline bg-canvas">
+                                        {sec.table.headers.map((h, hIdx) => (
+                                          <th
+                                            key={hIdx}
+                                            className="px-3.5 py-2.5 font-semibold text-ufar-navy"
+                                          >
+                                            {h}
+                                          </th>
+                                        ))}
+                                      </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-hairline">
+                                      {sec.table.rows.map((row, rIdx) => (
+                                        <tr key={rIdx} className="align-top">
+                                          {row.map((cell, cIdx) => (
+                                            <td
+                                              key={cIdx}
+                                              className={`px-3.5 py-2.5 ${
+                                                cIdx === 0
+                                                  ? 'font-semibold text-ufar-navy'
+                                                  : 'text-ink-muted'
+                                              }`}
+                                            >
+                                              {cell}
+                                            </td>
+                                          ))}
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              )}
+                              {sec.items && (
+                                <ul className="list-disc space-y-1.5 pl-4 text-sm leading-6 text-ink-muted">
+                                  {sec.items.map((item, iIdx) => (
+                                    <li key={iIdx}>{item}</li>
+                                  ))}
+                                </ul>
+                              )}
+                            </section>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
