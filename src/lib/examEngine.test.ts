@@ -341,8 +341,39 @@ test('Modular chapter banks map 1-to-1 to all 13 active UFAR exam chapters and p
   assert.deepEqual(ch2Q400.correctPairs, { '1': 'բ', '2': 'ա', '3': 'դ', '4': 'գ' });
   assert.ok(ch2Q400.pageNumber >= 40 && ch2Q400.pageNumber <= 58);
 
-  // Total static question bank must now equal 945
-  assert.equal(STATIC_QUESTIONS.length, 945);
+  // Grade 9 Chapter 3 must contain all 400 imported questions + 1 preserved UFAR question = 401
+  const g9Ch3 = getQuestionsByChapter('g9-ch3');
+  assert.equal(g9Ch3.length, 401);
+  assert.ok(g9Ch3.some((q) => q.id === 'q2-003'));
+  const importedCh3 = g9Ch3.filter((q) => q.id.startsWith('g9-ch3-q'));
+  assert.equal(importedCh3.length, 400);
+  assert.equal(importedCh3.filter((q) => q.section === 1 && q.points === 1).length, 280);
+  assert.equal(importedCh3.filter((q) => q.section === 2 && q.points === 2).length, 80);
+  assert.equal(importedCh3.filter((q) => q.section === 3 && q.points === 4).length, 40);
+
+  const ch3Q1 = importedCh3.find((q) => q.id === 'g9-ch3-q001') as McqQuestion;
+  assert.equal(ch3Q1.correctOption, 'բ');
+  assert.equal(ch3Q1.pageNumber, 59);
+  const ch3Q91 = importedCh3.find((q) => q.id === 'g9-ch3-q091') as MatchingQuestion;
+  assert.deepEqual(ch3Q91.correctPairs, { '1': 'դ', '2': 'ա', '3': 'գ', '4': 'բ' });
+  const ch3Q128 = importedCh3.find((q) => q.id === 'g9-ch3-q128') as McqQuestion;
+  assert.equal(ch3Q128.correctOption, 'գ');
+  const ch3Q145 = importedCh3.find((q) => q.id === 'g9-ch3-q145') as McqQuestion;
+  assert.equal(ch3Q145.correctOption, 'գ');
+  const ch3Q163 = importedCh3.find((q) => q.id === 'g9-ch3-q163') as McqQuestion;
+  assert.equal(ch3Q163.correctOption, 'գ');
+  const ch3Q216 = importedCh3.find((q) => q.id === 'g9-ch3-q216') as McqQuestion;
+  assert.equal(ch3Q216.correctOption, 'գ');
+  const ch3Q300 = importedCh3.find((q) => q.id === 'g9-ch3-q300') as MatchingQuestion;
+  assert.deepEqual(ch3Q300.correctPairs, { '1': 'դ', '2': 'բ', '3': 'ա', '4': 'գ' });
+  const ch3Q391 = importedCh3.find((q) => q.id === 'g9-ch3-q391') as MatchingQuestion;
+  assert.deepEqual(ch3Q391.correctPairs, { '1': 'դ', '2': 'բ', '3': 'գ', '4': 'ա' });
+  const ch3Q400 = importedCh3.find((q) => q.id === 'g9-ch3-q400') as MatchingQuestion;
+  assert.deepEqual(ch3Q400.correctPairs, { '1': 'բ', '2': 'գ', '3': 'ա', '4': 'դ' });
+  assert.ok(ch3Q400.pageNumber >= 59 && ch3Q400.pageNumber <= 77);
+
+  // Total static question bank must now equal 1345
+  assert.equal(STATIC_QUESTIONS.length, 1345);
 
   // General exam draws across all 3 textbooks fairly (not dominated by a single chapter)
   const fullExam = buildMockExam(GENERAL_EXAM_QUESTIONS, 'full', 123);
