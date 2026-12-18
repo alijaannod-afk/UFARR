@@ -11,6 +11,7 @@ import { gradeQuestion } from '../lib/examEngine';
 import type {
   AiExplanationResult,
   ExamQuestion,
+  MatchingRightKey,
   UserAnswerValue,
 } from '../types/curriculum';
 import { requestAiExplanation } from '../services/api';
@@ -29,7 +30,6 @@ interface QuestionCardProps {
 }
 
 const MATCH_KEYS: Array<'1' | '2' | '3' | '4'> = ['1', '2', '3', '4'];
-const RIGHT_KEYS: Array<'ա' | 'բ' | 'գ' | 'դ'> = ['ա', 'բ', 'գ', 'դ'];
 
 export function QuestionCard({
   question,
@@ -99,7 +99,7 @@ export function QuestionCard({
 
   const handleMatchingChange = (
     leftKey: '1' | '2' | '3' | '4',
-    rightKey: '' | 'ա' | 'բ' | 'գ' | 'դ',
+    rightKey: '' | MatchingRightKey,
   ) => {
     if (submitted && mode !== 'exam') return;
     const prevPairs =
@@ -176,7 +176,7 @@ export function QuestionCard({
       </div>
 
       {/* Question Prompt */}
-      <h3 className="mt-4 font-sans text-base font-semibold leading-7 text-ink sm:text-[17px]">
+      <h3 className="mt-4 whitespace-pre-line font-sans text-base font-semibold leading-7 text-ink sm:text-[17px]">
         {question.prompt}
       </h3>
 
@@ -243,7 +243,7 @@ export function QuestionCard({
           {/* Reference Right Column (ա-դ) */}
           <div className="rounded-md border border-hairline bg-canvas p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-              Աջ սյունակի տարբերակներ (ա – դ)
+              Աջ սյունակի տարբերակներ (ա – {question.rightItems[question.rightItems.length - 1]?.id ?? 'դ'})
             </p>
             <dl className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {question.rightItems.map((item) => (
@@ -295,15 +295,15 @@ export function QuestionCard({
                       onChange={(e) =>
                         handleMatchingChange(
                           key,
-                          e.target.value as '' | 'ա' | 'բ' | 'գ' | 'դ',
+                          e.target.value as '' | MatchingRightKey,
                         )
                       }
                       className="min-h-10 min-w-[110px] rounded-md border border-hairline bg-canvas px-3 text-sm font-medium text-ufar-navy focus:border-ufar-navy focus:bg-surface focus:outline-none"
                     >
                       <option value="">Ընտրել...</option>
-                      {RIGHT_KEYS.map((rk) => (
-                        <option key={rk} value={rk}>
-                          {rk} տարբերակ
+                      {question.rightItems.map((ri) => (
+                        <option key={ri.id} value={ri.id}>
+                          {ri.id} տարբերակ
                         </option>
                       ))}
                     </select>

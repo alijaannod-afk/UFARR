@@ -56,8 +56,10 @@ export interface QuestionOption {
   text: string;
 }
 
+export type MatchingRightKey = 'ա' | 'բ' | 'գ' | 'դ' | 'ե';
+
 export interface MatchingColumnItem {
-  id: string; // '1' | '2' | '3' | '4' for left, 'ա' | 'բ' | 'գ' | 'դ' for right
+  id: string; // '1' | '2' | '3' | '4' for left, 'ա' | 'բ' | 'գ' | 'դ' | 'ե' for right
   text: string;
 }
 
@@ -91,15 +93,15 @@ export interface MatchingQuestion extends BaseQuestion {
   section: 3;
   points: 4;
   leftItems: MatchingColumnItem[]; // 1, 2, 3, 4
-  rightItems: MatchingColumnItem[]; // ա, բ, գ, դ
-  correctPairs: Record<'1' | '2' | '3' | '4', 'ա' | 'բ' | 'գ' | 'դ'>;
+  rightItems: MatchingColumnItem[]; // ա, բ, գ, դ (optional distractor ե)
+  correctPairs: Record<'1' | '2' | '3' | '4', MatchingRightKey>;
 }
 
 export type ExamQuestion = McqQuestion | MatchingQuestion;
 
 export type UserAnswerValue =
   | { type: 'mcq'; selected: 'ա' | 'բ' | 'գ' | 'դ' }
-  | { type: 'matching'; pairs: Partial<Record<'1' | '2' | '3' | '4', 'ա' | 'բ' | 'գ' | 'դ'>> };
+  | { type: 'matching'; pairs: Partial<Record<'1' | '2' | '3' | '4', MatchingRightKey>> };
 
 export interface MistakeRecord {
   questionId: string;
