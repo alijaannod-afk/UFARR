@@ -1,9 +1,4 @@
-import {
-  AlertCircle,
-  ArrowRight,
-  BookOpen,
-  ClipboardCheck,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CHAPTERS, TEXTBOOKS, TEXTBOOK_LIST } from '../data/curriculum';
 import { STATIC_QUESTIONS } from '../data/questions';
 import {
@@ -60,7 +55,6 @@ export function DashboardView({
             onClick={() => onNavigate('practice')}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-hairline bg-surface px-5 text-sm font-semibold text-ufar-navy transition-colors hover:border-ufar-navy/40 hover:bg-canvas whitespace-nowrap"
           >
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
             Գլուխ առ գլուխ
           </button>
           <button
@@ -68,7 +62,6 @@ export function DashboardView({
             onClick={() => onNavigate('exam')}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ufar-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-ufar-navy-hover whitespace-nowrap"
           >
-            <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
             Փորձնական քննություն
           </button>
         </div>
@@ -248,11 +241,8 @@ export function DashboardView({
                       <p className="truncate text-sm font-semibold text-ink">
                         {topic.chapterTitle}
                       </p>
-                      <p className="mt-0.5 flex items-center gap-1.5 text-xs text-ufar-crimson tabular-nums">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>
-                          {book.shortTitle} · {topic.activeMistakes} սխալ · {topic.accuracyPercent}%
-                        </span>
+                      <p className="mt-0.5 text-xs text-ufar-crimson tabular-nums">
+                        {book.shortTitle} · {topic.activeMistakes} սխալ · {topic.accuracyPercent}%
                       </p>
                     </div>
 
